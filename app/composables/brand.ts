@@ -1,5 +1,20 @@
 const BRAND_STORAGE_KEY = 'app-brand-color'
 
+export const DEFAULT_BRAND_COLOR = '#2563eb'
+
+/** 读取持久化的品牌色，供取色器回显；无效值回退到默认色 */
+export function getBrandColor(): string {
+  try {
+    const color = localStorage.getItem(BRAND_STORAGE_KEY)
+    return color && /^#[0-9a-f]{6}$/i.test(color)
+      ? color
+      : DEFAULT_BRAND_COLOR
+  }
+  catch {
+    return DEFAULT_BRAND_COLOR
+  }
+}
+
 /** 设置品牌色：只改一个 `--brand` 变量，primary 全套色阶随之实时重算 */
 export function setBrandColor(color: string) {
   document.documentElement.style.setProperty('--brand', color)

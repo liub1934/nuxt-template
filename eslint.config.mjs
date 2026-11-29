@@ -1,6 +1,5 @@
 import antfu from '@antfu/eslint-config'
 import withNuxt from './.nuxt/eslint.config.mjs'
-import autocorrect from 'eslint-plugin-autocorrect'
 
 export default withNuxt(
   antfu({
@@ -77,13 +76,8 @@ export default withNuxt(
       ],
     },
   },
+  // Markdown 不走 ESLint：antfu 的 markdown 处理器已关闭，避免按 JS 语法解析
   {
-    files: ['**/*.md'],
-    plugins: {
-      autocorrect,
-    },
-    rules: {
-      'autocorrect/issue': 'error',
-    },
+    ignores: ['**/*.md'],
   },
 )

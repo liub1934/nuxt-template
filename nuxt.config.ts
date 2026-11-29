@@ -1,5 +1,3 @@
-import type { NuxtPage } from 'nuxt/schema'
-
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -21,7 +19,7 @@ export default defineNuxtConfig({
       script: [
         // 水合前恢复持久化的品牌色，避免刷新时闪一下默认蓝
         {
-          innerHTML: `try{var b=localStorage.getItem('app-brand-color');if(b){document.documentElement.style.setProperty('--brand',b)}}catch(e){}`,
+          innerHTML: `try{var b=localStorage.getItem('app-brand-color');if(/^#[0-9a-f]{6}$/i.test(b||'')){document.documentElement.style.setProperty('--brand',b)}}catch(e){}`,
           tagPosition: 'headStart',
         },
       ],
@@ -29,25 +27,6 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/main.css'],
   compatibilityDate: '2025-07-15',
-  hooks: {
-    'pages:extend': function (pages) {
-      function removePagesMatching(pattern: RegExp, pages: NuxtPage[] = []) {
-        const pagesToRemove: NuxtPage[] = []
-        for (const page of pages) {
-          if (page.file?.match(pattern)) {
-            pagesToRemove.push(page)
-          }
-          else {
-            removePagesMatching(pattern, page.children)
-          }
-        }
-        for (const page of pagesToRemove) {
-          pages.splice(pages.indexOf(page), 1)
-        }
-      }
-      removePagesMatching(/\/(components|modules)\//, pages)
-    },
-  },
   eslint: {
     config: {
       standalone: false,
@@ -57,9 +36,6 @@ export default defineNuxtConfig({
     },
   },
   icon: {
-    customCollections: [
-      { prefix: 'local', dir: './app/assets/icons' },
-    ],
     serverBundle: {
       collections: ['lucide'],
     },

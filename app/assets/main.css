@@ -57,6 +57,7 @@ html {
   --color-ink-faint: rgb(113 113 122);
   --color-primary: var(--color-primary-400);
   --color-primary-hover: color-mix(in oklab, var(--color-primary) 84%, white);
+  --color-primary-fade: color-mix(in oklab, var(--color-primary) 12%, transparent);
 
   color-scheme: dark;
 }

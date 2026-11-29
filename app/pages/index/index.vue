@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 // class 必须写全量静态字符串，UnoCSS 靠源码扫描提取
 const scale = [
@@ -15,7 +15,12 @@ const scale = [
   { step: '900', cls: 'bg-primary-900' },
 ]
 
-const brandColor = ref('#2563eb')
+const brandColor = ref(DEFAULT_BRAND_COLOR)
+
+// 水合前脚本恢复的是 CSS 变量，这里同步回显到取色器与文本
+onMounted(() => {
+  brandColor.value = getBrandColor()
+})
 
 function onPickColor(event: Event) {
   setBrandColor((event.target as HTMLInputElement).value)
@@ -23,7 +28,7 @@ function onPickColor(event: Event) {
 
 function onReset() {
   resetBrandColor()
-  brandColor.value = '#2563eb'
+  brandColor.value = DEFAULT_BRAND_COLOR
 }
 </script>
 
@@ -52,9 +57,9 @@ function onReset() {
         语义 Token
       </h2>
       <p class="text-sm text-ink-muted leading-relaxed">
-        组件只用语义类（<code class="text-xs text-primary-fade px-1.5 py-0.5 rounded bg-primary-fade">bg-surface</code>
-        <code class="text-xs text-primary-fade px-1.5 py-0.5 rounded bg-primary-fade">text-ink-muted</code>
-        <code class="text-xs text-primary-fade px-1.5 py-0.5 rounded bg-primary-fade">border-line</code>），
+        组件只用语义类（<code class="text-xs text-primary px-1.5 py-0.5 rounded bg-primary-fade">bg-surface</code>
+        <code class="text-xs text-primary px-1.5 py-0.5 rounded bg-primary-fade">text-ink-muted</code>
+        <code class="text-xs text-primary px-1.5 py-0.5 rounded bg-primary-fade">border-line</code>），
         切主题时自动换值，不写 dark: 变体。
       </p>
       <div class="flex flex-wrap gap-2">
@@ -120,7 +125,7 @@ function onReset() {
         动态品牌色
       </h2>
       <p class="text-sm text-ink-muted leading-relaxed">
-        整条色阶只有一个真相 <code class="text-xs text-primary-fade px-1.5 py-0.5 rounded bg-primary-fade">--brand</code>，
+        整条色阶只有一个真相 <code class="text-xs text-primary px-1.5 py-0.5 rounded bg-primary-fade">--brand</code>，
         换一个颜色全部实时重算，选择持久化到 localStorage 并在刷新后恢复。
       </p>
       <div class="flex gap-3 items-center">
