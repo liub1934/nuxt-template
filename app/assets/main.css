@@ -1,0 +1,62 @@
+/*
+ * Token 颜色体系
+ *
+ * 三层结构：
+ *   1. `--brand`        —— 唯一动态真相，运行时可改（见 composables/brand.ts），
+ *                          整条 primary-50~900 色阶自动重算
+ *   2. `--color-primary-*` —— 10 档色阶，由 `--brand` 经 color-mix(oklab) 派生，
+ *                          500 为锚点，往上混白、往下混黑
+ *   3. `--color-*`      —— 语义 token（明暗两套），UnoCSS 的 theme.colors 映射到这里
+ */
+
+:root {
+  /* 1. 动态品牌色（默认 blue-600，可被 head 内联脚本 / setBrandColor 覆盖） */
+  --brand: rgb(37 99 235);
+
+  /* 2. 品牌色阶：500 是锚点 */
+  --color-primary-50: color-mix(in oklab, var(--brand) 10%, white);
+  --color-primary-100: color-mix(in oklab, var(--brand) 20%, white);
+  --color-primary-200: color-mix(in oklab, var(--brand) 34%, white);
+  --color-primary-300: color-mix(in oklab, var(--brand) 48%, white);
+  --color-primary-400: color-mix(in oklab, var(--brand) 65%, white);
+  --color-primary-500: var(--brand);
+  --color-primary-600: color-mix(in oklab, var(--brand) 88%, black);
+  --color-primary-700: color-mix(in oklab, var(--brand) 74%, black);
+  --color-primary-800: color-mix(in oklab, var(--brand) 60%, black);
+  --color-primary-900: color-mix(in oklab, var(--brand) 46%, black);
+
+  /* 3. 语义 token —— light */
+  --color-page: rgb(255 255 255);
+  --color-surface: rgb(255 255 255);
+  --color-subtle: rgb(249 250 251);
+  --color-hover: rgb(243 244 246);
+  --color-line: rgb(228 228 231);
+  --color-ink: rgb(24 24 27);
+  --color-ink-muted: rgb(113 113 122);
+  --color-ink-faint: rgb(161 161 170);
+  --color-primary: var(--color-primary-600);
+  --color-primary-hover: color-mix(in oklab, var(--color-primary) 86%, black);
+  --color-primary-fade: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+/* 页面底色铺在 html 上，滚动回弹/内容不满屏也不会露出默认背景 */
+html {
+  color-scheme: light;
+  background-color: var(--color-page);
+}
+
+.dark {
+  /* 语义 token —— dark（色阶本身不动，只换语义层取值） */
+  --color-page: rgb(9 9 11);
+  --color-surface: rgb(24 24 27);
+  --color-subtle: color-mix(in oklab, rgb(24 24 27) 60%, transparent);
+  --color-hover: rgb(39 39 42);
+  --color-line: color-mix(in oklab, white 10%, transparent);
+  --color-ink: rgb(244 244 245);
+  --color-ink-muted: rgb(161 161 170);
+  --color-ink-faint: rgb(113 113 122);
+  --color-primary: var(--color-primary-400);
+  --color-primary-hover: color-mix(in oklab, var(--color-primary) 84%, white);
+
+  color-scheme: dark;
+}
