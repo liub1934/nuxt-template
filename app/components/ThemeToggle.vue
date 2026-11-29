@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 
 const colorMode = useColorMode()
 
@@ -11,19 +11,27 @@ const options: { label: string, icon: string, value: Theme }[] = [
   { label: '深色', icon: 'lucide:moon', value: 'dark' },
 ]
 
-// SSR 阶段 `unknown` 为 true：保留容器和按钮，只延后激活态，避免水合时头部高度突变
-const isUnknown = computed(() => colorMode.unknown)
+// SSR 与水合时的首帧都保持未激活，激活态只在水合完成后再启用，避免 hydration 不一致
+const ready = ref(false)
+
+onMounted(() => {
+  if (!colorMode.unknown) {
+    ready.value = true
+    return
+  }
+  watch(() => colorMode.unknown, (unknown) => {
+    if (!unknown)
+      ready.value = true
+  })
+})
 
 function isActive(value: Theme) {
-  return !isUnknown.value && colorMode.preference === value
+  return ready.value && colorMode.preference === value
 }
 </script>
 
 <template>
-  <div
-    class="text-sm p-0.5 border border-line rounded-full bg-subtle flex gap-0.5 items-center"
-    :class="{ 'pointer-events-none': isUnknown }"
-  >
+  <div class="text-sm p-0.5 border border-line rounded-full bg-subtle flex gap-0.5 items-center">
     <button
       v-for="option in options"
       :key="option.value"
