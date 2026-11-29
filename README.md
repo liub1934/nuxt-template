@@ -40,7 +40,7 @@ pnpm lint:fix
 2. `primary-50` 至 `primary-900` 共 10 档色阶由 `--brand` 经 `color-mix(in oklab, ...)` 实时派生，`primary-500` 为锚点。
 3. `--color-*` 语义 Token 提供明暗两套取值，UnoCSS 的 `theme.colors` 映射到这些变量。组件只使用语义类（如 `bg-surface`、`text-ink-muted`、`border-line`），无需编写 `dark:` 变体。
 
-主题偏好由 `@nuxtjs/color-mode` 管理；品牌色在水合前由 `nuxt.config.ts` 中的内联脚本恢复，避免刷新时闪现默认色。取色器的显示值在 `onMounted` 中回读，与服务端的初始渲染保持一致。
+主题偏好由 `@nuxtjs/color-mode` 管理。品牌色在 `app/app.vue` 中通过 `onPrehydrate` 注册同步回调，于水合前从本地存储读取并写入 `--brand`，避免刷新时闪现默认色；回调源码由 `app/composables/brand.ts` 生成，与取色器共用同一套存储键和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
 
 ## 约定
 
