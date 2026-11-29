@@ -31,14 +31,14 @@ function isActive(value: Theme) {
 </script>
 
 <template>
-  <div class="text-sm p-0.5 border border-line rounded-full bg-subtle flex gap-0.5 items-center">
+  <div class="p-1 border border-line rounded-full bg-subtle flex shrink-0 gap-1 items-center">
     <button
       v-for="option in options"
       :key="option.value"
       type="button"
       :aria-pressed="isActive(option.value)"
       :title="option.label"
-      class="p-1.5 rounded-full transition-colors"
+      class="rounded-full flex-center shrink-0 size-8 transition-colors"
       :class="isActive(option.value)
         ? 'bg-surface text-ink shadow-sm'
         : 'text-ink-faint hover:text-ink'"
