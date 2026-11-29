@@ -11,23 +11,27 @@ const options: { label: string, icon: string, value: Theme }[] = [
   { label: '深色', icon: 'lucide:moon', value: 'dark' },
 ]
 
-// SSR 阶段 `unknown` 为 true（真实值在浏览器端水合后才有），此时不渲染
+// SSR 阶段 `unknown` 为 true：保留容器和按钮，只延后激活态，避免水合时头部高度突变
 const isUnknown = computed(() => colorMode.unknown)
+
+function isActive(value: Theme) {
+  return !isUnknown.value && colorMode.preference === value
+}
 </script>
 
 <template>
   <div
-    v-if="!isUnknown"
     class="text-sm p-0.5 border border-line rounded-full bg-subtle flex gap-0.5 items-center"
+    :class="{ 'pointer-events-none': isUnknown }"
   >
     <button
       v-for="option in options"
       :key="option.value"
       type="button"
-      :aria-pressed="colorMode.preference === option.value"
+      :aria-pressed="isActive(option.value)"
       :title="option.label"
       class="p-1.5 rounded-full transition-colors"
-      :class="colorMode.preference === option.value
+      :class="isActive(option.value)
         ? 'bg-surface text-ink shadow-sm'
         : 'text-ink-faint hover:text-ink'"
       @click="colorMode.preference = option.value"
