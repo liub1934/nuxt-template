@@ -1,17 +1,20 @@
 /**
- * 站点级可配置项。
+ * 主题配置：项目内所有动态颜色的唯一真相源。
  *
- * 所有动态颜色共用一个 localStorage 键（storageKey），值为按颜色名索引的对象，
- * 例如 { primary: '#2563eb', success: '#16a34a' }。
- * 新增一种可切换颜色，只需在 colors 下加一项，
- * 水合前恢复、读取、设置、重置会自动覆盖到它，无需改动 theme.ts。
+ * 两类消费者：
+ * - 有 Nuxt 上下文处（app.vue / 组件），用 useAppConfig().theme 获取；
+ * - app/utils/theme.ts 的纯工具函数（在事件回调中执行，无 Nuxt 上下文），
+ *   直接 import 本文件的 themeConfig。
+ *
+ * 恢复脚本在 app.vue 中用 useHead 于 SSR 阶段注入，构建期的 nuxt.config.ts
+ * 不再需要读取配置，因此无需额外的 shared 目录。
  *
  * 每项字段：
  * - cssVar       : 对应的 CSS 变量，改它即可驱动整套色阶重算
  * - defaultColor : 默认值，也是无存储值时的回退色
  *
  * 注意：color-mix 色阶派生与明暗语义 token 属于 CSS 层（见 app/assets/main.css），
- * 校验正则不可序列化（保留在 app/utils/theme.ts），均不放这里。
+ * 校验正则与恢复脚本生成在 app/utils/theme.ts，均不放这里。
  */
 export const themeConfig = {
   /** 所有动态颜色共用的 localStorage 键 */
@@ -35,6 +38,9 @@ export const themeConfig = {
     },
   },
 } as const
+
+/** 配置中声明的颜色名，新增颜色后自动扩展 */
+export type ThemeColorName = keyof typeof themeConfig.colors
 
 export default defineAppConfig({
   theme: themeConfig,

@@ -27,12 +27,12 @@ pnpm lint:fix
 | `app/app.vue` | 应用入口，包裹 `NuxtLayout` 与 `NuxtPage`（keepalive 上限 5） |
 | `app/layouts/default.vue` | 默认布局，右上角放置主题切换器 |
 | `app/pages/index/index.vue` | 首页，仅渲染 `ThemeDemo` 演示组件 |
-| `app/components/theme/ThemeDemo.vue` | 主题演示：语义 Token、四色色阶、动态换色 |
+| `app/components/theme/ThemeDemo.vue` | 主题演示：语义 Token、四色色阶（每张卡内嵌取色器） |
 | `app/components/theme/ColorScale.vue` | 单色色阶卡（10 档 + 语义 pill） |
 | `app/components/theme/ColorPicker.vue` | 单色取色器 |
 | `app/components/ThemeToggle.vue` | 浅色 / 跟随系统 / 深色三态切换 |
-| `app/app.config.ts` | 品牌色默认值与 localStorage 键名（可配置项） |
-| `app/utils/theme.ts` | 品牌色的读取、设置、重置与持久化 |
+| `app/app.config.ts` | 主题配置（键名、颜色默认值）的单一真相源，接入 Nuxt app config |
+| `app/utils/theme.ts` | 颜色校验、恢复脚本生成，以及读取 / 设置 / 重置与持久化 |
 | `app/assets/main.css` | CSS 变量定义与明暗两套语义 Token |
 | `uno.config.ts` | UnoCSS 语义 Token 映射与常用 shortcut |
 
@@ -44,14 +44,14 @@ pnpm lint:fix
 2. 每组各 10 档色阶（如 `primary-50` 至 `primary-900`）由对应基色经 `color-mix(in oklab, ...)` 实时派生，`*-500` 为锚点。
 3. `--color-*` 语义 Token 提供明暗两套取值，UnoCSS 的 `theme.colors` 映射到这些变量。组件只使用语义类（如 `bg-surface`、`text-ink-muted`、`border-line`），无需编写 `dark:` 变体。
 
-主题偏好由 `@nuxtjs/color-mode` 管理。动态色在 `app/app.vue` 中通过 `onPrehydrate` 注册同步回调，于水合前从本地存储读取并写入对应 CSS 变量，无有效存储值时写入配置默认色，避免刷新时闪现默认色；回调源码由 `app/utils/theme.ts` 生成，与取色器共用同一套存储键、默认值和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
+主题偏好由 `@nuxtjs/color-mode` 管理。动态色在 `app/app.vue` 中通过 `useAppConfig()` 取得配置，用 `useHead()` 于 SSR 阶段内联恢复脚本：水合前从本地存储读取并写入对应 CSS 变量，无有效存储值时写入配置默认色，避免刷新时闪现默认色；脚本源码由 `app/utils/theme.ts` 生成，与取色器共用同一套配置、存储键和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
 
-可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 localStorage 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。`app/utils/theme.ts` 提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`，水合前恢复也会自动覆盖所有已配置颜色；`getPrimaryColor` 等主色系列函数只是 `name = 'primary'` 的便捷封装。
+可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 localStorage 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。有 Nuxt 上下文处（组件、`app.vue`）通过 `useAppConfig().theme` 获取配置；`app/utils/theme.ts` 的工具函数在事件回调中执行、无 Nuxt 上下文，因此直接 import 同一文件的 `themeConfig`，并提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`；`getPrimaryColor` 等主色系列函数只是 `name = 'primary'` 的便捷封装。
 
-新增一种可切换颜色：在 `theme.colors` 下加一项 → 在 `main.css` 定义对应 CSS 变量与色阶、明暗两套语义 Token → 在 UnoCSS `theme.colors` 用 `colorScales(name)` 生成映射。注意 `main.css` 中 `:root` 的四个基色静态值是 SSR 首屏兜底，修改配置默认色时也应同步对应值，以免服务端输出与实际不一致。
+新增一种可切换颜色：在 `app/app.config.ts` 的 `colors` 下加一项 → 在 `main.css` 定义对应 CSS 变量与色阶、明暗两套语义 Token → 在 UnoCSS `theme.colors` 用 `colorScales(name)` 生成映射 → 在 `ThemeDemo.vue` 的 `demoMeta` 补展示项。注意 `main.css` 中 `:root` 的四个基色静态值是 SSR 首屏兜底，修改配置默认色时也应同步对应值，以免服务端输出与实际不一致。
 
 ## 约定
 
-- UnoCSS 通过源码扫描生成样式，动态 class 必须写成全量静态字符串，参见 `index.vue` 中的 `scale` 数组。
+- UnoCSS 通过源码扫描生成样式，动态 class 必须写成全量静态字符串，参见 `ColorScale.vue` 中的 `scales` 映射。
 - ESLint 配置见 `eslint.config.mjs`，保存文件时自动修复；Markdown 文件不参与 lint。
 - 依赖版本锁定在 `pnpm-lock.yaml`，新增依赖请使用 pnpm。

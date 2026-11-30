@@ -1,17 +1,19 @@
 <script lang="ts" setup>
-import type { themeConfig } from '~/app.config'
+import type { ThemeColorName } from '~/app.config'
 
-// 颜色展示列表：由配置的颜色名驱动，图标与标签仅用于展示
-const demos = [
-  { name: 'primary', label: '主色', icon: 'lucide:palette' },
-  { name: 'success', label: '成功', icon: 'lucide:circle-check' },
-  { name: 'error', label: '错误', icon: 'lucide:circle-x' },
-  { name: 'warning', label: '警告', icon: 'lucide:triangle-alert' },
-] as const satisfies ReadonlyArray<{
-  name: keyof typeof themeConfig.colors
-  label: string
-  icon: string
-}>
+// Record 约束：配置新增颜色时，这里未补展示项会在类型检查时直接报错
+const demoMeta: Record<ThemeColorName, { label: string, icon: string }> = {
+  primary: { label: '主色', icon: 'lucide:palette' },
+  success: { label: '成功', icon: 'lucide:circle-check' },
+  error: { label: '错误', icon: 'lucide:circle-x' },
+  warning: { label: '警告', icon: 'lucide:triangle-alert' },
+}
+
+// 从 meta 派生展示列表，保证与配置颜色一一对应
+const demos = (Object.keys(demoMeta) as ThemeColorName[]).map(name => ({
+  name,
+  ...demoMeta[name],
+}))
 </script>
 
 <template>

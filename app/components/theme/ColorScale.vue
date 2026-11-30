@@ -1,11 +1,9 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
-import type { themeConfig } from '~/app.config'
-
-type ColorName = keyof typeof themeConfig.colors
+import type { ThemeColorName } from '~/app.config'
 
 const props = defineProps<{
-  name: ColorName
+  name: ThemeColorName
   label: string
   icon: string
 }>()
@@ -25,7 +23,7 @@ const steps = [
 ] as const
 
 // Record 约束：配置新增颜色时，这里缺映射会直接类型报错
-const scales: Record<ColorName, readonly string[]> = {
+const scales: Record<ThemeColorName, readonly string[]> = {
   primary: [
     'bg-primary-50',
     'bg-primary-100',
@@ -76,7 +74,7 @@ const scales: Record<ColorName, readonly string[]> = {
   ],
 }
 
-const semantic: Record<ColorName, { base: string, hover: string, fade: string, half: string }> = {
+const semantic: Record<ThemeColorName, { base: string, hover: string, fade: string, half: string }> = {
   primary: {
     base: 'bg-primary',
     hover: 'bg-primary-hover',
