@@ -37,6 +37,7 @@ function isActive(value: Theme) {
       :key="option.value"
       type="button"
       :aria-pressed="isActive(option.value)"
+      :aria-label="option.label"
       :title="option.label"
       class="rounded-full flex-center shrink-0 size-8 transition-colors"
       :class="isActive(option.value)

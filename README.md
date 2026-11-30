@@ -26,9 +26,13 @@ pnpm lint:fix
 | --- | --- |
 | `app/app.vue` | 应用入口，包裹 `NuxtLayout` 与 `NuxtPage`（keepalive 上限 5） |
 | `app/layouts/default.vue` | 默认布局，右上角放置主题切换器 |
-| `app/pages/index/index.vue` | 主题演示页：语义 Token、品牌色阶、动态取色器 |
+| `app/pages/index/index.vue` | 首页，仅渲染 `ThemeDemo` 演示组件 |
+| `app/components/theme/ThemeDemo.vue` | 主题演示：语义 Token、四色色阶、动态换色 |
+| `app/components/theme/ColorScale.vue` | 单色色阶卡（10 档 + 语义 pill） |
+| `app/components/theme/ColorPicker.vue` | 单色取色器 |
 | `app/components/ThemeToggle.vue` | 浅色 / 跟随系统 / 深色三态切换 |
-| `app/composables/brand.ts` | 品牌色的读取、设置、重置与持久化 |
+| `app/app.config.ts` | 品牌色默认值与 localStorage 键名（可配置项） |
+| `app/utils/theme.ts` | 品牌色的读取、设置、重置与持久化 |
 | `app/assets/main.css` | CSS 变量定义与明暗两套语义 Token |
 | `uno.config.ts` | UnoCSS 语义 Token 映射与常用 shortcut |
 
@@ -36,11 +40,15 @@ pnpm lint:fix
 
 主题分为三层，数据流向如下：
 
-1. `--brand` 是唯一的动态品牌色来源，可通过取色器修改并持久化到 `localStorage`（键名 `app-brand-color`）。
-2. `primary-50` 至 `primary-900` 共 10 档色阶由 `--brand` 经 `color-mix(in oklab, ...)` 实时派生，`primary-500` 为锚点。
+1. 动态基色共四组：`--primary`（主色）、`--success`（成功）、`--error`（错误）、`--warning`（警告），均可运行时修改并持久化到 `localStorage`（统一键名 `app-theme-color`，值为按颜色名索引的对象如 `{ primary: '#2563eb' }`；键名与四色默认值均在 `app/app.config.ts` 配置）。
+2. 每组各 10 档色阶（如 `primary-50` 至 `primary-900`）由对应基色经 `color-mix(in oklab, ...)` 实时派生，`*-500` 为锚点。
 3. `--color-*` 语义 Token 提供明暗两套取值，UnoCSS 的 `theme.colors` 映射到这些变量。组件只使用语义类（如 `bg-surface`、`text-ink-muted`、`border-line`），无需编写 `dark:` 变体。
 
-主题偏好由 `@nuxtjs/color-mode` 管理。品牌色在 `app/app.vue` 中通过 `onPrehydrate` 注册同步回调，于水合前从本地存储读取并写入 `--brand`，避免刷新时闪现默认色；回调源码由 `app/composables/brand.ts` 生成，与取色器共用同一套存储键和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
+主题偏好由 `@nuxtjs/color-mode` 管理。动态色在 `app/app.vue` 中通过 `onPrehydrate` 注册同步回调，于水合前从本地存储读取并写入对应 CSS 变量，无有效存储值时写入配置默认色，避免刷新时闪现默认色；回调源码由 `app/utils/theme.ts` 生成，与取色器共用同一套存储键、默认值和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
+
+可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 localStorage 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。`app/utils/theme.ts` 提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`，水合前恢复也会自动覆盖所有已配置颜色；`getPrimaryColor` 等主色系列函数只是 `name = 'primary'` 的便捷封装。
+
+新增一种可切换颜色：在 `theme.colors` 下加一项 → 在 `main.css` 定义对应 CSS 变量与色阶、明暗两套语义 Token → 在 UnoCSS `theme.colors` 用 `colorScales(name)` 生成映射。注意 `main.css` 中 `:root` 的四个基色静态值是 SSR 首屏兜底，修改配置默认色时也应同步对应值，以免服务端输出与实际不一致。
 
 ## 约定
 
