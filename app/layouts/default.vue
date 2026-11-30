@@ -3,10 +3,10 @@
 </script>
 
 <template>
-  <main>
-    <header class="px-4 py-3 flex items-center justify-end">
-      <ThemeToggle />
-    </header>
-    <slot />
-  </main>
+  <div class="bg-page min-h-screen">
+    <AppHeader />
+    <main>
+      <slot />
+    </main>
+  </div>
 </template>

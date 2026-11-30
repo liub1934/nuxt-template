@@ -8,6 +8,13 @@ const props = defineProps<{
   icon: string
 }>()
 
+const enLabels: Record<ThemeColorName, string> = {
+  primary: 'Primary',
+  success: 'Success',
+  error: 'Error',
+  warning: 'Warning',
+}
+
 // UnoCSS 靠源码扫描提取，色阶 class 必须写成全量静态字面量
 const steps = [
   '50',
@@ -78,46 +85,51 @@ const semantic: Record<ThemeColorName, { base: string, hover: string, fade: stri
   primary: {
     base: 'bg-primary',
     hover: 'bg-primary-hover',
-    fade: 'bg-primary-fade',
-    half: 'bg-primary/50',
+    fade: 'bg-primary-fade text-primary',
+    half: 'bg-primary/50 text-primary',
   },
   success: {
     base: 'bg-success',
     hover: 'bg-success-hover',
-    fade: 'bg-success-fade',
-    half: 'bg-success/50',
+    fade: 'bg-success-fade text-success',
+    half: 'bg-success/50 text-success',
   },
   error: {
     base: 'bg-error',
     hover: 'bg-error-hover',
-    fade: 'bg-error-fade',
-    half: 'bg-error/50',
+    fade: 'bg-error-fade text-error',
+    half: 'bg-error/50 text-error',
   },
   warning: {
     base: 'bg-warning',
     hover: 'bg-warning-hover',
-    fade: 'bg-warning-fade',
-    half: 'bg-warning/50',
+    fade: 'bg-warning-fade text-warning',
+    half: 'bg-warning/50 text-warning',
   },
 }
 
 const scaleClasses = computed(() => scales[props.name])
 const semanticClasses = computed(() => semantic[props.name])
+const enLabel = computed(() => enLabels[props.name])
 </script>
 
 <template>
-  <section class="p-4 border border-line rounded-xl bg-surface space-y-3">
-    <h2 class="font-medium">
+  <section class="p-4 border border-line rounded-xl bg-surface space-y-3.5">
+    <div class="flex gap-2.5 items-center">
+      <div class="flex-1 min-w-0">
+        <h2 class="text-sm leading-tight font-medium">
+          {{ label }} · {{ enLabel }}
+        </h2>
+        <p class="text-[11px] text-ink-faint mt-0.5">
+          {{ name }}-50 → 900，由 --{{ name }} 经 color-mix 派生
+        </p>
+      </div>
       <Icon
         :name="icon"
-        class="text-primary mr-1 align-text-bottom size-4 inline"
+        class="text-ink-faint shrink-0 size-4"
       />
-      {{ label }}色阶
-      <span class="text-xs text-ink-faint font-normal">
-        {{ name }}-50 → 900，由 --{{ name }} 经 color-mix 派生
-      </span>
-    </h2>
-    <!-- 取色器与色阶同卡，改色时紧邻的色阶即时对比 -->
+    </div>
+
     <div class="p-2.5 rounded-lg bg-subtle">
       <ColorPicker
         :name="name"
@@ -125,45 +137,51 @@ const semanticClasses = computed(() => semantic[props.name])
         compact
       />
     </div>
-    <div class="gap-2 grid grid-cols-5 sm:grid-cols-10">
-      <div
-        v-for="(cls, i) in scaleClasses"
-        :key="steps[i]"
-        class="flex flex-col gap-1 items-center"
-      >
+
+    <div class="space-y-1.5">
+      <div class="gap-1.5 grid grid-cols-5 sm:grid-cols-10">
         <div
-          class="rounded-lg h-10 w-full"
+          v-for="(cls, i) in scaleClasses"
+          :key="steps[i]"
+          class="rounded-md h-9 ring-1 ring-black/5"
           :class="cls"
         />
-        <span class="text-[10px] text-ink-faint">
-          {{ steps[i] }}
+      </div>
+      <div class="gap-1.5 grid grid-cols-5 sm:grid-cols-10">
+        <span
+          v-for="step in steps"
+          :key="step"
+          class="text-[10px] text-ink-faint text-center"
+        >
+          {{ step }}
         </span>
       </div>
     </div>
-    <div class="flex flex-wrap gap-2 items-center">
+
+    <div class="pt-0.5 flex flex-wrap gap-2 items-center">
       <span
-        class="text-xs text-white font-medium px-3 py-1 rounded-full"
+        class="text-[11px] text-white font-medium px-2.5 py-1 rounded-full"
         :class="semanticClasses.base"
       >
         bg-{{ name }}
       </span>
       <span
-        class="text-xs font-medium px-3 py-1 rounded-full"
+        class="text-[11px] text-white font-medium px-2.5 py-1 rounded-full"
         :class="semanticClasses.hover"
       >
-        bg-{{ name }}-hover
+        hover
       </span>
       <span
-        class="text-xs font-medium px-3 py-1 rounded-full"
+        class="text-[11px] font-medium px-2.5 py-1 rounded-full ring-1 ring-black/5"
         :class="semanticClasses.fade"
       >
-        bg-{{ name }}-fade
+        fade
       </span>
       <span
-        class="text-xs font-medium px-3 py-1 rounded-full"
+        class="text-[11px] font-medium px-2.5 py-1 rounded-full ring-1 ring-black/5"
         :class="semanticClasses.half"
       >
-        bg-{{ name }}/50
+        /50
       </span>
     </div>
   </section>
