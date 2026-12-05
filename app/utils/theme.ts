@@ -1,5 +1,6 @@
 import { themeConfig } from '~/app.config'
 import type { ThemeColorName } from '~/app.config'
+import { computeColorVars } from './color'
 
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i
 
@@ -10,17 +11,27 @@ export function isColor(value: string | null | undefined): value is string {
 
 /**
  * 生成恢复脚本（IIFE 源码字符串），由 app.vue 在 SSR 阶段用 useHead 内联。
- * 配置从参数注入，与取色器共用同一份真相，新增颜色自动纳入。
+ *
+ * 与取色器共用同一份真相：配置从参数注入，色阶算法复用 computeColorVars 的
+ * 转译源码（函数自包含、无外部依赖），新增颜色自动纳入。水合前即把基色、
+ * 全套色阶与 hover 明暗值写回 CSS 变量，避免首屏闪现默认色。
  */
 export function createThemeRestoreScript(config: typeof themeConfig): string {
   const key = JSON.stringify(config.storageKey)
   const pattern = String(COLOR_PATTERN)
-  const statements = Object.entries(config.colors).map(([name, cfg]) => {
-    const fallback = JSON.stringify(cfg.defaultColor)
-    const cssVar = JSON.stringify(cfg.cssVar)
-    return `b=s[${JSON.stringify(name)}];document.documentElement.style.setProperty(${cssVar},${pattern}.test(b||'')?b:${fallback});`
-  }).join('')
-  return `(function(){var s={};try{s=JSON.parse(localStorage.getItem(${key})||'{}')||{}}catch(e){}var b;${statements}})()`
+  const entries = Object.entries(config.colors).map(([name, cfg]) =>
+    `[${JSON.stringify(name)},${JSON.stringify(cfg.cssVar)},${JSON.stringify(cfg.defaultColor)}]`,
+  ).join(',')
+  // computeColorVars 经 Vite/esbuild 转译为纯 JS；其函数体自包含，可安全内联执行
+  const calc = computeColorVars.toString()
+  return `(function(){var s={};try{s=JSON.parse(localStorage.getItem(${key})||'{}')||{}}catch(e){}`
+    + `var calc=${calc};var e,vs,i,b,h;`
+    + `var cfg=[${entries}];`
+    + `for(e=0;e<cfg.length;e++){`
+    + `b=s[cfg[e][0]];h=${pattern}.test(b||'')?b:cfg[e][2];`
+    + `vs=calc(cfg[e][0],cfg[e][1],h);`
+    + `for(i=0;i<vs.length;i++)document.documentElement.style.setProperty(vs[i][0],vs[i][1]);`
+    + `}})()`
 }
 
 /** 颜色配置项的字段 */
@@ -64,12 +75,18 @@ export function getColor(name: ThemeColorName): string {
     : cfg.defaultColor
 }
 
-/** 设置某颜色：改对应 CSS 变量并持久化，非法值忽略 */
-export function setColor(name: ThemeColorName, color: string) {
+/** 把某颜色的基色、全套色阶与 hover 明暗值写入 CSS 变量 */
+function applyColorVars(name: ThemeColorName, hex: string) {
   const cfg = themeConfig.colors[name] as ColorConfig
+  for (const [varName, value] of computeColorVars(name, cfg.cssVar, hex))
+    document.documentElement.style.setProperty(varName, value)
+}
+
+/** 设置某颜色：重算整套色阶写入 CSS 变量并持久化，非法值忽略 */
+export function setColor(name: ThemeColorName, color: string) {
   if (!isColor(color))
     return
-  document.documentElement.style.setProperty(cfg.cssVar, color)
+  applyColorVars(name, color)
   const colors = readStoredColors()
   colors[name] = color
   writeStoredColors(colors)
@@ -78,65 +95,8 @@ export function setColor(name: ThemeColorName, color: string) {
 /** 重置某颜色到配置默认色 */
 export function resetColor(name: ThemeColorName) {
   const cfg = themeConfig.colors[name] as ColorConfig
-  document.documentElement.style.setProperty(cfg.cssVar, cfg.defaultColor)
+  applyColorVars(name, cfg.defaultColor)
   const colors = readStoredColors()
   delete colors[name]
   writeStoredColors(colors)
-}
-
-// ---- 便捷封装：保留原导出形态，调用方无需改动 ----
-
-export const PRIMARY_STORAGE_KEY = themeConfig.storageKey
-
-export const DEFAULT_PRIMARY_COLOR = themeConfig.colors.primary.defaultColor
-export const DEFAULT_SUCCESS_COLOR = themeConfig.colors.success.defaultColor
-export const DEFAULT_ERROR_COLOR = themeConfig.colors.error.defaultColor
-export const DEFAULT_WARNING_COLOR = themeConfig.colors.warning.defaultColor
-
-export function getPrimaryColor(): string {
-  return getColor('primary')
-}
-
-export function setPrimaryColor(color: string) {
-  setColor('primary', color)
-}
-
-export function resetPrimaryColor() {
-  resetColor('primary')
-}
-
-export function getSuccessColor(): string {
-  return getColor('success')
-}
-
-export function setSuccessColor(color: string) {
-  setColor('success', color)
-}
-
-export function resetSuccessColor() {
-  resetColor('success')
-}
-
-export function getErrorColor(): string {
-  return getColor('error')
-}
-
-export function setErrorColor(color: string) {
-  setColor('error', color)
-}
-
-export function resetErrorColor() {
-  resetColor('error')
-}
-
-export function getWarningColor(): string {
-  return getColor('warning')
-}
-
-export function setWarningColor(color: string) {
-  setColor('warning', color)
-}
-
-export function resetWarningColor() {
-  resetColor('warning')
 }

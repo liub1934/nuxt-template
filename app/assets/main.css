@@ -1,67 +1,74 @@
 /*
  * Token 颜色体系
  *
- * 三层结构：
- *   1. `--primary` / `--success` / `--error` / `--warning`
- *      —— 动态基色，运行时可改（见 utils/theme.ts），每色整条 50~900 色阶自动重算
- *   2. `--color-<name>-*` —— 10 档色阶，由对应基色经 color-mix(oklab) 派生，
- *      500 为锚点，往上混白、往下混黑
- *   3. `--color-*`      —— 语义 token（明暗两套），UnoCSS 的 theme.colors 映射到这里
+ * 两类颜色变量：
+ *   A. 动态色（primary/success/error/warning 及其色阶）—— "r g b" 通道值，
+ *      配合 rgb(var(--x) / <alpha-value>) 支持 /透明度修饰符。基色运行时可改，
+ *      整条 50~900 色阶由 JS 经 oklab 算法重算（见 utils/color.ts）；下方静态值
+ *      是 SSR 首屏兜底。
+ *   B. 静态语义 token（page/surface/subtle/...）—— 完整 rgb() 值，dark 下
+ *      subtle/line 带 alpha，保持原有半透明观感。
+ *
+ * 不使用 color-mix / oklch：兼容旧版浏览器，改色由 JS 预计算后写回通道变量。
  */
 
 :root {
-  /* 1. 动态基色：可被内联脚本 / setColor 覆盖（默认值见 app/app.config.ts） */
-  --primary: rgb(37 99 235);
-  --success: rgb(22 163 74);
-  --error: rgb(220 38 38);
-  --warning: rgb(245 158 11);
+  /* A1. 动态基色通道：可被内联脚本 / setColor 覆盖（默认值见 app/app.config.ts） */
+  --primary: 37 99 235;
+  --success: 22 163 74;
+  --error: 220 38 38;
+  --warning: 245 158 11;
 
-  /* 2. 色阶：500 是锚点 */
-  --color-primary-50: color-mix(in oklab, var(--primary) 10%, white);
-  --color-primary-100: color-mix(in oklab, var(--primary) 20%, white);
-  --color-primary-200: color-mix(in oklab, var(--primary) 34%, white);
-  --color-primary-300: color-mix(in oklab, var(--primary) 48%, white);
-  --color-primary-400: color-mix(in oklab, var(--primary) 65%, white);
-  --color-primary-500: var(--primary);
-  --color-primary-600: color-mix(in oklab, var(--primary) 88%, black);
-  --color-primary-700: color-mix(in oklab, var(--primary) 74%, black);
-  --color-primary-800: color-mix(in oklab, var(--primary) 60%, black);
-  --color-primary-900: color-mix(in oklab, var(--primary) 46%, black);
+  /* A2. 色阶：500 是锚点（静态兜底，运行时由 JS 按 oklab 覆盖） */
+  /* primary */
+  --color-primary-50: 232 240 255;
+  --color-primary-100: 210 226 255;
+  --color-primary-200: 179 205 253;
+  --color-primary-300: 149 184 251;
+  --color-primary-400: 113 158 247;
+  --color-primary-500: 37 99 235;
+  --color-primary-600: 29 82 198;
+  --color-primary-700: 21 64 157;
+  --color-primary-800: 13 46 117;
+  --color-primary-900: 6 29 80;
 
-  --color-success-50: color-mix(in oklab, var(--success) 10%, white);
-  --color-success-100: color-mix(in oklab, var(--success) 20%, white);
-  --color-success-200: color-mix(in oklab, var(--success) 34%, white);
-  --color-success-300: color-mix(in oklab, var(--success) 48%, white);
-  --color-success-400: color-mix(in oklab, var(--success) 65%, white);
-  --color-success-500: var(--success);
-  --color-success-600: color-mix(in oklab, var(--success) 88%, black);
-  --color-success-700: color-mix(in oklab, var(--success) 74%, black);
-  --color-success-800: color-mix(in oklab, var(--success) 60%, black);
-  --color-success-900: color-mix(in oklab, var(--success) 46%, black);
+  /* success */
+  --color-success-50: 235 246 237;
+  --color-success-100: 215 237 218;
+  --color-success-200: 188 225 193;
+  --color-success-300: 160 212 168;
+  --color-success-400: 124 196 138;
+  --color-success-500: 22 163 74;
+  --color-success-600: 17 137 61;
+  --color-success-700: 11 107 46;
+  --color-success-800: 6 79 32;
+  --color-success-900: 3 53 19;
 
-  --color-error-50: color-mix(in oklab, var(--error) 10%, white);
-  --color-error-100: color-mix(in oklab, var(--error) 20%, white);
-  --color-error-200: color-mix(in oklab, var(--error) 34%, white);
-  --color-error-300: color-mix(in oklab, var(--error) 48%, white);
-  --color-error-400: color-mix(in oklab, var(--error) 65%, white);
-  --color-error-500: var(--error);
-  --color-error-600: color-mix(in oklab, var(--error) 88%, black);
-  --color-error-700: color-mix(in oklab, var(--error) 74%, black);
-  --color-error-800: color-mix(in oklab, var(--error) 60%, black);
-  --color-error-900: color-mix(in oklab, var(--error) 46%, black);
+  /* error */
+  --color-error-50: 255 236 233;
+  --color-error-100: 255 217 212;
+  --color-error-200: 252 190 182;
+  --color-error-300: 248 163 152;
+  --color-error-400: 241 129 117;
+  --color-error-500: 220 38 38;
+  --color-error-600: 185 30 30;
+  --color-error-700: 147 22 22;
+  --color-error-800: 110 13 13;
+  --color-error-900: 75 6 6;
 
-  --color-warning-50: color-mix(in oklab, var(--warning) 10%, white);
-  --color-warning-100: color-mix(in oklab, var(--warning) 20%, white);
-  --color-warning-200: color-mix(in oklab, var(--warning) 34%, white);
-  --color-warning-300: color-mix(in oklab, var(--warning) 48%, white);
-  --color-warning-400: color-mix(in oklab, var(--warning) 65%, white);
-  --color-warning-500: var(--warning);
-  --color-warning-600: color-mix(in oklab, var(--warning) 88%, black);
-  --color-warning-700: color-mix(in oklab, var(--warning) 74%, black);
-  --color-warning-800: color-mix(in oklab, var(--warning) 60%, black);
-  --color-warning-900: color-mix(in oklab, var(--warning) 46%, black);
+  /* warning */
+  --color-warning-50: 255 246 236;
+  --color-warning-100: 255 236 217;
+  --color-warning-200: 254 223 189;
+  --color-warning-300: 253 210 162;
+  --color-warning-400: 251 193 126;
+  --color-warning-500: 245 158 11;
+  --color-warning-600: 207 133 8;
+  --color-warning-700: 164 104 4;
+  --color-warning-800: 123 77 2;
+  --color-warning-900: 84 51 1;
 
-  /* 3. 语义 token —— light */
+  /* B. 静态语义 token —— light */
   --color-page: rgb(255 255 255);
   --color-surface: rgb(255 255 255);
   --color-subtle: rgb(249 250 251);
@@ -70,18 +77,30 @@
   --color-ink: rgb(24 24 27);
   --color-ink-muted: rgb(113 113 122);
   --color-ink-faint: rgb(161 161 170);
+
+  /* 动态色语义层：指向各色阶，明暗各一套 */
   --color-primary: var(--color-primary-600);
   --color-success: var(--color-success-600);
   --color-error: var(--color-error-600);
   --color-warning: var(--color-warning-600);
-  --color-primary-hover: color-mix(in oklab, var(--color-primary) 86%, black);
-  --color-success-hover: color-mix(in oklab, var(--color-success) 86%, black);
-  --color-error-hover: color-mix(in oklab, var(--color-error) 86%, black);
-  --color-warning-hover: color-mix(in oklab, var(--color-warning) 86%, black);
-  --color-primary-fade: color-mix(in oklab, var(--color-primary) 12%, transparent);
-  --color-success-fade: color-mix(in oklab, var(--color-success) 12%, transparent);
-  --color-error-fade: color-mix(in oklab, var(--color-error) 12%, transparent);
-  --color-warning-fade: color-mix(in oklab, var(--color-warning) 12%, transparent);
+
+  /* hover：基色 86% 混黑（light）/ 84% 混白（dark），由 JS 预计算写入；
+     静态兜底在下方，语义层 hover 按主题引用对应一份 */
+  --color-primary-hover-light: 28 80 192;
+  --color-success-hover-light: 16 133 59;
+  --color-error-hover-light: 180 29 29;
+  --color-warning-hover-light: 200 128 7;
+
+  --color-primary-hover: var(--color-primary-hover-light);
+  --color-success-hover: var(--color-success-hover-light);
+  --color-error-hover: var(--color-error-hover-light);
+  --color-warning-hover: var(--color-warning-hover-light);
+
+  /* fade：语义色 12% alpha，由 rgb(var(--x) / 0.12) 表达 */
+  --color-primary-fade: var(--color-primary);
+  --color-success-fade: var(--color-success);
+  --color-error-fade: var(--color-error);
+  --color-warning-fade: var(--color-warning);
 }
 
 /* 页面底色铺在 html 上，滚动回弹/内容不满屏也不会露出默认背景 */
@@ -91,27 +110,31 @@ html {
 }
 
 .dark {
-  /* 语义 token —— dark（色阶本身不动，只换语义层取值） */
+  /* 静态语义 token —— dark（subtle/line 保留原有半透明观感） */
   --color-page: rgb(9 9 11);
   --color-surface: rgb(24 24 27);
-  --color-subtle: color-mix(in oklab, rgb(24 24 27) 60%, transparent);
+  --color-subtle: rgb(24 24 27 / 0.6);
   --color-hover: rgb(39 39 42);
-  --color-line: color-mix(in oklab, white 10%, transparent);
+  --color-line: rgb(255 255 255 / 0.1);
   --color-ink: rgb(244 244 245);
   --color-ink-muted: rgb(161 161 170);
   --color-ink-faint: rgb(113 113 122);
+
+  /* 色阶本身不动，只换语义层取值 */
   --color-primary: var(--color-primary-400);
   --color-success: var(--color-success-400);
   --color-error: var(--color-error-400);
   --color-warning: var(--color-warning-400);
-  --color-primary-hover: color-mix(in oklab, var(--color-primary) 84%, white);
-  --color-success-hover: color-mix(in oklab, var(--color-success) 84%, white);
-  --color-error-hover: color-mix(in oklab, var(--color-error) 84%, white);
-  --color-warning-hover: color-mix(in oklab, var(--color-warning) 84%, white);
-  --color-primary-fade: color-mix(in oklab, var(--color-primary) 12%, transparent);
-  --color-success-fade: color-mix(in oklab, var(--color-success) 12%, transparent);
-  --color-error-fade: color-mix(in oklab, var(--color-error) 12%, transparent);
-  --color-warning-fade: color-mix(in oklab, var(--color-warning) 12%, transparent);
+
+  --color-primary-hover-dark: 72 127 241;
+  --color-success-hover-dark: 80 178 104;
+  --color-error-hover-dark: 231 87 77;
+  --color-warning-hover-dark: 248 174 81;
+
+  --color-primary-hover: var(--color-primary-hover-dark);
+  --color-success-hover: var(--color-success-hover-dark);
+  --color-error-hover: var(--color-error-hover-dark);
+  --color-warning-hover: var(--color-warning-hover-dark);
 
   color-scheme: dark;
 }

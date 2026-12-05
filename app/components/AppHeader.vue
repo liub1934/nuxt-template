@@ -7,22 +7,22 @@ const brand = {
 </script>
 
 <template>
-  <header class="border-b border-line bg-page/90 top-0 sticky z-10 backdrop-blur-sm">
-    <div class="mx-auto px-5 flex gap-4 h-14 max-w-5xl items-center justify-between">
-      <div class="flex gap-2.5 min-w-0 items-center">
-        <span class="text-white rounded-lg bg-primary flex-center shrink-0 size-8">
+  <header class="sticky top-0 z-10 border-b border-line bg-page/90 backdrop-blur-sm">
+    <div class="mx-auto h-14 max-w-5xl flex items-center justify-between gap-4 px-5">
+      <div class="min-w-0 flex items-center gap-2.5">
+        <span class="size-8 flex-center shrink-0 rounded-lg bg-primary text-white">
           <Icon
             name="lucide:palette"
             class="size-4.5"
           />
         </span>
-        <span class="text-sm font-semibold truncate">{{ brand.name }}</span>
-        <span class="text-[11px] text-ink-faint px-1.5 py-0.5 border border-line rounded-full hidden sm:inline">
+        <span class="truncate text-sm font-semibold">{{ brand.name }}</span>
+        <span class="hidden border border-line rounded-full px-1.5 py-0.5 text-[11px] text-ink-faint sm:inline">
           {{ brand.version }}
         </span>
       </div>
-      <div class="flex shrink-0 gap-3 items-center">
-        <span class="text-sm text-ink-muted hidden sm:inline">{{ brand.tagline }}</span>
+      <div class="flex shrink-0 items-center gap-3">
+        <span class="hidden text-sm text-ink-muted sm:inline">{{ brand.tagline }}</span>
         <ThemeToggle />
       </div>
     </div>

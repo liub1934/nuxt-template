@@ -5,7 +5,6 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxtjs/color-mode',
     '@unocss/nuxt',
-    '@vueuse/nuxt',
   ],
   components: [
     {
@@ -15,7 +14,7 @@ export default defineNuxtConfig({
   ],
   devtools: { enabled: true },
   css: ['~/assets/main.css'],
-  compatibilityDate: '2025-07-15',
+  compatibilityDate: '2026-11-28',
   eslint: {
     config: {
       standalone: false,

@@ -1,12 +1,17 @@
-import presetWind4 from '@unocss/preset-wind4'
-import { defineConfig, transformerDirectives, transformerVariantGroup } from 'unocss'
+import { defineConfig, presetWind3, transformerDirectives, transformerVariantGroup } from 'unocss'
 
-/** 由基色名生成语义层 + 50~900 全套色阶映射（值指向 CSS 变量） */
-function colorScales(name: string) {
+/** 动态色通道映射：rgb(var(--x) / <alpha-value>) 支持 /透明度修饰符 */
+function channelColor(name: string): string {
+  return `rgb(var(--color-${name}) / <alpha-value>)`
+}
+
+/** 由基色名生成语义层 + 50~900 全套色阶映射（值指向 CSS 通道变量） */
+function colorScales(name: string): Record<string, string> {
   const result: Record<string, string> = {
-    [name]: `var(--color-${name})`,
-    [`${name}-hover`]: `var(--color-${name}-hover)`,
-    [`${name}-fade`]: `var(--color-${name}-fade)`,
+    [name]: channelColor(name),
+    [`${name}-hover`]: channelColor(`${name}-hover`),
+    // fade 固定 12% alpha，值本身指向语义层通道
+    [`${name}-fade`]: `rgb(var(--color-${name}-fade) / 0.12)`,
   }
   const steps = [
     50,
@@ -21,13 +26,13 @@ function colorScales(name: string) {
     900,
   ]
   for (const step of steps)
-    result[`${name}-${step}`] = `var(--color-${name}-${step})`
+    result[`${name}-${step}`] = channelColor(`${name}-${step}`)
   return result
 }
 
 export default defineConfig({
   presets: [
-    presetWind4({
+    presetWind3({
       preflights: {
         reset: true,
       },
@@ -37,7 +42,7 @@ export default defineConfig({
   ],
   theme: {
     colors: {
-      // 语义 token：值指向 CSS 变量（app/assets/main.css 里 :root / .dark 两套），
+      // 静态语义 token：完整 rgb() 值，var() 直连（明暗两套，见 main.css）
       // 一个 class 随主题自动切换，组件里不再写 dark:bg-xxx
       'page': 'var(--color-page)',
       'surface': 'var(--color-surface)',
@@ -49,7 +54,7 @@ export default defineConfig({
       'ink-faint': 'var(--color-ink-faint)',
 
       // 动态色阶：primary/success/error/warning，语义层 + 50~900 全套
-      // 由对应基色经 color-mix 派生（见 main.css）
+      // 由对应基色经 oklab 派生（见 utils/color.ts）
       ...colorScales('primary'),
       ...colorScales('success'),
       ...colorScales('error'),

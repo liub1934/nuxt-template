@@ -30,10 +30,10 @@ function onReset() {
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-3 items-center">
+  <div class="flex flex-wrap items-center gap-3">
     <span
       v-if="!compact"
-      class="text-sm text-ink-muted shrink-0 w-20"
+      class="w-20 shrink-0 text-sm text-ink-muted"
     >
       {{ label }}
     </span>
@@ -41,13 +41,13 @@ function onReset() {
       type="color"
       :aria-label="`选择${label}`"
       :value="color"
-      class="border border-line rounded-lg bg-subtle size-10 cursor-pointer"
+      class="size-10 cursor-pointer border border-line rounded-lg bg-subtle"
       @input="onPick"
     />
     <code class="text-sm text-ink-muted">{{ color }}</code>
     <button
       type="button"
-      class="text-xs text-ink-muted px-3 py-1.5 border border-line rounded-full bg-subtle transition-colors hover:bg-hover"
+      class="border border-line rounded-full bg-subtle px-3 py-1.5 text-xs text-ink-muted transition-colors hover:bg-hover"
       @click="onReset"
     >
       重置

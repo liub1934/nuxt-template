@@ -31,24 +31,24 @@ const tokenChain = [
 </script>
 
 <template>
-  <div class="mx-auto px-5 py-10 max-w-5xl space-y-10">
+  <div class="mx-auto max-w-5xl px-5 py-10 space-y-10">
     <!-- Hero -->
     <section class="space-y-5">
-      <div class="text-xs text-ink-faint tracking-widest font-medium flex gap-2 uppercase items-center">
+      <div class="flex items-center gap-2 text-xs text-ink-faint font-medium tracking-widest uppercase">
         <Icon
           name="lucide:sparkles"
           class="size-3.5"
         />
         Design tokens · 设计令牌
       </div>
-      <div class="flex flex-wrap gap-6 items-end justify-between">
+      <div class="flex flex-wrap items-end justify-between gap-6">
         <div class="max-w-xl space-y-3">
-          <h1 class="text-3xl leading-tight font-semibold">
+          <h1 class="text-3xl font-semibold leading-tight">
             一套基色，驱动整个界面
           </h1>
           <p class="text-sm text-ink-muted leading-relaxed">
             改动一个主色，50–900 色阶与所有语义 token 实时重算。明暗双主题、偏好本地持久化，组件里无需再写
-            <code class="text-xs text-primary px-1.5 py-0.5 rounded bg-primary-fade">dark:</code>
+            <code class="rounded bg-primary-fade px-1.5 py-0.5 text-xs text-primary">dark:</code>
             变体。
           </p>
         </div>
@@ -56,7 +56,7 @@ const tokenChain = [
           <span
             v-for="demo in demos"
             :key="demo.name"
-            class="rounded-lg size-9 ring-1 ring-black/5"
+            class="size-9 rounded-lg ring-1 ring-black/5"
             :style="{ backgroundColor: `var(--color-${demo.name}-500)` }"
             :title="`${demo.label} ${demo.en}`"
           />
@@ -66,11 +66,11 @@ const tokenChain = [
         <span
           v-for="feature in features"
           :key="feature.label"
-          class="text-xs text-ink-muted px-3 py-1.5 border border-line rounded-full bg-surface inline-flex gap-1.5 items-center"
+          class="inline-flex items-center gap-1.5 border border-line rounded-full bg-surface px-3 py-1.5 text-xs text-ink-muted"
         >
           <Icon
             :name="feature.icon"
-            class="text-primary size-3.5"
+            class="size-3.5 text-primary"
           />
           {{ feature.label }}
         </span>
@@ -78,11 +78,11 @@ const tokenChain = [
     </section>
 
     <!-- Token chain -->
-    <section class="p-5 border border-line rounded-xl bg-subtle space-y-4">
-      <div class="flex gap-2 items-center">
+    <section class="border border-line rounded-xl bg-subtle p-5 space-y-4">
+      <div class="flex items-center gap-2">
         <Icon
           name="lucide:workflow"
-          class="text-primary size-4"
+          class="size-4 text-primary"
         />
         <h2 class="font-medium">
           语义 Token 分层
@@ -91,19 +91,19 @@ const tokenChain = [
           基色 → 色阶 → 语义层 → 组件
         </span>
       </div>
-      <div class="flex flex-wrap gap-2 items-center">
+      <div class="flex flex-wrap items-center gap-2">
         <template
           v-for="(token, i) in tokenChain"
           :key="token.text"
         >
-          <div class="flex flex-col gap-1 items-start">
-            <code class="text-xs text-primary font-mono px-2.5 py-1 rounded-md bg-primary-fade">{{ token.text }}</code>
-            <span class="text-[11px] text-ink-faint pl-0.5">{{ token.hint }}</span>
+          <div class="flex flex-col items-start gap-1">
+            <code class="rounded-md bg-primary-fade px-2.5 py-1 text-xs text-primary font-mono">{{ token.text }}</code>
+            <span class="pl-0.5 text-[11px] text-ink-faint">{{ token.hint }}</span>
           </div>
           <Icon
             v-if="i < tokenChain.length - 1"
             name="lucide:arrow-right"
-            class="text-ink-faint shrink-0 size-4"
+            class="size-4 shrink-0 text-ink-faint"
           />
         </template>
       </div>
@@ -111,7 +111,7 @@ const tokenChain = [
 
     <!-- Workbench -->
     <section class="space-y-4">
-      <div class="flex gap-3 items-baseline">
+      <div class="flex items-baseline gap-3">
         <h2 class="text-lg font-semibold">
           色阶工作台
         </h2>
@@ -119,7 +119,7 @@ const tokenChain = [
           每组色阶只有一个真相，改色即看对比
         </span>
       </div>
-      <div class="gap-4 grid sm:grid-cols-2">
+      <div class="grid gap-4 sm:grid-cols-2">
         <ColorScale
           v-for="demo in demos"
           :key="demo.name"

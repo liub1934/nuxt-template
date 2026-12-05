@@ -10,11 +10,12 @@
  * 不再需要读取配置，因此无需额外的 shared 目录。
  *
  * 每项字段：
- * - cssVar       : 对应的 CSS 变量，改它即可驱动整套色阶重算
- * - defaultColor : 默认值，也是无存储值时的回退色
+ * - cssVar       : 对应的 CSS 变量名，改它即可驱动整套色阶重算
+ * - defaultColor : 默认值（hex），也是无存储值时的回退色
  *
- * 注意：color-mix 色阶派生与明暗语义 token 属于 CSS 层（见 app/assets/main.css），
- * 校验正则与恢复脚本生成在 app/utils/theme.ts，均不放这里。
+ * 注意：色阶派生由 JS 完成（app/utils/color.ts），通道变量的静态兜底与明暗
+ * 语义 token 在 CSS 层（app/assets/main.css），校验正则与恢复脚本生成在
+ * app/utils/theme.ts，均不放这里。
  */
 export const themeConfig = {
   /** 所有动态颜色共用的 localStorage 键 */

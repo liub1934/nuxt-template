@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <div class="bg-page min-h-screen">
+  <div class="min-h-screen bg-page">
     <AppHeader />
     <main>
       <slot />

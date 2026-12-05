@@ -114,23 +114,23 @@ const enLabel = computed(() => enLabels[props.name])
 </script>
 
 <template>
-  <section class="p-4 border border-line rounded-xl bg-surface space-y-3.5">
-    <div class="flex gap-2.5 items-center">
-      <div class="flex-1 min-w-0">
-        <h2 class="text-sm leading-tight font-medium">
+  <section class="border border-line rounded-xl bg-surface p-4 space-y-3.5">
+    <div class="flex items-center gap-2.5">
+      <div class="min-w-0 flex-1">
+        <h2 class="text-sm font-medium leading-tight">
           {{ label }} · {{ enLabel }}
         </h2>
-        <p class="text-[11px] text-ink-faint mt-0.5">
-          {{ name }}-50 → 900，由 --{{ name }} 经 color-mix 派生
+        <p class="mt-0.5 text-[11px] text-ink-faint">
+          {{ name }}-50 → 900，由 --{{ name }} 经 oklab 派生
         </p>
       </div>
       <Icon
         :name="icon"
-        class="text-ink-faint shrink-0 size-4"
+        class="size-4 shrink-0 text-ink-faint"
       />
     </div>
 
-    <div class="p-2.5 rounded-lg bg-subtle">
+    <div class="rounded-lg bg-subtle p-2.5">
       <ColorPicker
         :name="name"
         :label="label"
@@ -139,46 +139,46 @@ const enLabel = computed(() => enLabels[props.name])
     </div>
 
     <div class="space-y-1.5">
-      <div class="gap-1.5 grid grid-cols-5 sm:grid-cols-10">
+      <div class="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
         <div
           v-for="(cls, i) in scaleClasses"
           :key="steps[i]"
-          class="rounded-md h-9 ring-1 ring-black/5"
+          class="h-9 rounded-md ring-1 ring-black/5"
           :class="cls"
         />
       </div>
-      <div class="gap-1.5 grid grid-cols-5 sm:grid-cols-10">
+      <div class="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
         <span
           v-for="step in steps"
           :key="step"
-          class="text-[10px] text-ink-faint text-center"
+          class="text-center text-[10px] text-ink-faint"
         >
           {{ step }}
         </span>
       </div>
     </div>
 
-    <div class="pt-0.5 flex flex-wrap gap-2 items-center">
+    <div class="flex flex-wrap items-center gap-2 pt-0.5">
       <span
-        class="text-[11px] text-white font-medium px-2.5 py-1 rounded-full"
+        class="rounded-full px-2.5 py-1 text-[11px] text-white font-medium"
         :class="semanticClasses.base"
       >
         bg-{{ name }}
       </span>
       <span
-        class="text-[11px] text-white font-medium px-2.5 py-1 rounded-full"
+        class="rounded-full px-2.5 py-1 text-[11px] text-white font-medium"
         :class="semanticClasses.hover"
       >
         hover
       </span>
       <span
-        class="text-[11px] font-medium px-2.5 py-1 rounded-full ring-1 ring-black/5"
+        class="rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-black/5"
         :class="semanticClasses.fade"
       >
         fade
       </span>
       <span
-        class="text-[11px] font-medium px-2.5 py-1 rounded-full ring-1 ring-black/5"
+        class="rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-black/5"
         :class="semanticClasses.half"
       >
         /50
