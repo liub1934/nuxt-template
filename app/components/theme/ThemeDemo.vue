@@ -57,7 +57,7 @@ const tokenChain = [
             v-for="demo in demos"
             :key="demo.name"
             class="size-9 rounded-lg ring-1 ring-black/5"
-            :style="{ backgroundColor: `var(--color-${demo.name}-500)` }"
+            :style="{ backgroundColor: `rgb(var(--color-${demo.name}-500))` }"
             :title="`${demo.label} ${demo.en}`"
           />
         </div>

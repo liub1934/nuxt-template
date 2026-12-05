@@ -4,6 +4,7 @@
 const { theme } = useAppConfig()
 
 useHead({
+  htmlAttrs: { lang: 'zh-CN' },
   titleTemplate: title => (title
     ? `${title} · Theme Studio`
     : 'Theme Studio'),
