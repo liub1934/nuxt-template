@@ -27,9 +27,11 @@ pnpm lint:fix
 | `app/app.vue` | 应用入口，包裹 `NuxtLayout` 与 `NuxtPage`（keepalive 上限 5） |
 | `app/layouts/default.vue` | 默认布局，右上角放置主题切换器 |
 | `app/pages/index.vue` | 首页，仅渲染 `ThemeDemo` 演示组件 |
-| `app/components/theme/ThemeDemo.vue` | 主题演示：语义 Token、四色色阶（每张卡内嵌取色器） |
-| `app/components/theme/ColorScale.vue` | 单色色阶卡（10 档 + 语义 pill） |
+| `app/components/theme/ThemeDemo.vue` | 主题演示页：Token 分层、四色色阶（内嵌取色器）、颜色体验区 |
+| `app/components/theme/ColorScale.vue` | 单色色阶卡（10 档 + 语义样例，前景色自适应） |
 | `app/components/theme/ColorPicker.vue` | 单色取色器 |
+| `app/components/theme/ThemePlayground.vue` | 静态语义 Token 体验区（文字三级色 + 背景四件套） |
+| `app/components/theme/CopyVarsButton.vue` | 一键复制全部动态颜色的 CSS 变量声明 |
 | `app/components/ThemeToggle.vue` | 浅色 / 跟随系统 / 深色三态切换 |
 | `app/app.config.ts` | 主题配置（键名、颜色默认值）的单一真相源，接入 Nuxt app config |
 | `app/utils/theme.ts` | 颜色校验、恢复脚本生成，以及读取 / 设置 / 重置与持久化 |
@@ -44,12 +46,15 @@ pnpm lint:fix
 1. 动态基色共四组：`--primary`（主色）、`--success`（成功）、`--error`（错误）、`--warning`（警告），均可运行时修改并持久化到 `localStorage`（统一键名 `app-theme-color`，值为按颜色名索引的对象如 `{ primary: '#2563eb' }`；键名与四色默认值均在 `app/app.config.ts` 配置）。
 2. 每组各 10 档色阶（如 `primary-50` 至 `primary-900`）由对应基色经 JS 在 oklab 空间计算（`app/utils/color.ts`），`*-500` 为锚点。动态色变量存 `"r g b"` 通道值，UnoCSS 侧以 `rgb(var(--x) / <alpha-value>)` 映射，支持 `/50` 这类透明度修饰符；不使用 `color-mix` / `oklch`，兼容旧版浏览器。`main.css` 里的静态值是 SSR 首屏兜底，改色与水合前恢复脚本都会重算整套变量。
 3. `--color-*` 语义 Token 提供明暗两套取值，UnoCSS 的 `theme.colors` 映射到这些变量。组件只使用语义类（如 `bg-surface`、`text-ink-muted`、`border-line`），无需编写 `dark:` 变体。动态色的 hover 有明暗两份通道值（`-hover-light` / `-hover-dark`），语义层按主题引用，因此 JS 写 inline style 后仍能随主题切换。
+4. 动态色另有一组前景色（`on-light` / `on-dark` 通道值）：由基色在明暗语义层上的对比度在白/黑间择优计算，语义层 `--color-on-{name}` 按主题引用，`text-on-primary` 等类保证实色背景上的文字始终可读。
 
 主题偏好由 `@nuxtjs/color-mode` 管理。动态色在 `app/app.vue` 中通过 `useAppConfig()` 取得配置，用 `useHead()` 于 SSR 阶段内联恢复脚本：水合前从本地存储读取并写入对应 CSS 变量，无有效存储值时写入配置默认色，避免刷新时闪现默认色；脚本源码由 `app/utils/theme.ts` 生成，与取色器共用同一套配置、存储键和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
 
 可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 localStorage 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。有 Nuxt 上下文处（组件、`app.vue`）通过 `useAppConfig().theme` 获取配置；`app/utils/theme.ts` 的工具函数在事件回调中执行、无 Nuxt 上下文，因此直接 import 同一文件的 `themeConfig`，并提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`。
 
-新增一种可切换颜色：在 `app/app.config.ts` 的 `colors` 下加一项 → 在 `main.css` 定义对应通道变量与 10 档色阶静态兜底、明暗两套语义 Token 与 hover 双份值 → 在 UnoCSS `theme.colors` 用 `colorScales(name)` 生成映射 → 在 `ThemeDemo.vue` 的 `demoMeta` 补展示项。注意 `main.css` 中 `:root` 的静态通道值是 SSR 首屏兜底，修改配置默认色时也应同步对应值，以免服务端输出与实际不一致。
+新增一种可切换颜色：在 `app/app.config.ts` 的 `colors` 下加一项 → 在 `main.css` 定义对应通道变量与 10 档色阶静态兜底、明暗两套语义 Token、hover 与 on 前景色双份值 → 在 UnoCSS `theme.colors` 用 `colorScales(name)` 生成映射并补 `on-{name}` 映射 → 在 `ThemeDemo.vue` 的 `demoMeta` 补展示项。注意 `main.css` 中 `:root` 的静态通道值是 SSR 首屏兜底，修改配置默认色时也应同步对应值，以免服务端输出与实际不一致。
+
+「复制 CSS 变量」由 `CopyVarsButton` 触发，调用 `theme.ts` 的 `buildThemeVarsCss()` 生成当前主题全部动态颜色的 `:root` 声明，值格式与 `main.css` 一致，可直接粘进样式表。
 
 ## 颜色类名速查
 
@@ -61,7 +66,7 @@ pnpm lint:fix
 
 | Token | 用途 | 示例 |
 | --- | --- | --- |
-| `page` | 页面底色 | `bg-page` |
+| `page` | 页面底色（通道值，支持透明度修饰） | `bg-page`、`bg-page/90` |
 | `surface` | 卡片 / 浮层表面 | `bg-surface` |
 | `subtle` | 次级背景（内嵌区域） | `bg-subtle` |
 | `hover` | 交互悬停背景 | `hover:bg-hover` |
@@ -76,8 +81,9 @@ pnpm lint:fix
 
 | 类名模式 | 含义 | 示例 |
 | --- | --- | --- |
-| `bg-{name}` / `text-{name}` / `border-{name}` | 语义基色（light 取 600、dark 取 400 档） | `bg-primary text-white` |
+| `bg-{name}` / `text-{name}` / `border-{name}` | 语义基色（light 取 600、dark 取 400 档） | `bg-primary text-on-primary` |
 | `bg-{name}-hover` | 悬停态（明暗各一份预计算值） | `hover:bg-primary-hover` |
+| `text-on-{name}` | 实色背景上的前景色（按对比度自动取白/黑） | `bg-primary text-on-primary` |
 | `bg-{name}-fade` | 12% 透明浅色底，常配 `text-{name}` | `bg-primary-fade text-primary` |
 | `bg-{name}/{opacity}` | 透明度修饰符（如 `/50`） | `bg-primary/50`、`ring-primary/20` |
 | `bg-{name}-{50..900}` | 10 档色阶 | `bg-primary-100`、`text-error-700` |
@@ -88,5 +94,6 @@ pnpm lint:fix
 
 - UnoCSS 通过源码扫描生成样式，动态 class 必须写成全量静态字符串，参见 `ColorScale.vue` 中的 `scales` 映射。
 - 动态色变量是 `"r g b"` 通道值，不能直接用 `var(--x)` 当颜色；须经 UnoCSS 的 `rgb(var(--x) / <alpha-value>)` 映射成 class 使用。hover 有 `-hover-light` / `-hover-dark` 两份，由 `.dark` 下的语义层引用切换。
+- 实色背景上的文字用 `text-on-{name}`，不要写死 `text-white` —— 前景色随基色对比度自动翻转，明暗主题都可读。
 - ESLint 配置见 `eslint.config.mjs`，保存文件时自动修复；Markdown 文件不参与 lint。
 - 依赖版本锁定在 `pnpm-lock.yaml`，新增依赖请使用 pnpm。
