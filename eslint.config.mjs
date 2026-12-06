@@ -2,33 +2,6 @@ import antfu from '@antfu/eslint-config'
 import withNuxt from './.nuxt/eslint.config.mjs'
 import autocorrect from 'eslint-plugin-autocorrect'
 
-// Markdown 纯文本解析器：antfu 的 markdown 处理已关闭（markdown: false），
-// 默认 espree 会把 .md 当 JS 解析直接报错，导致 autocorrect 规则没机会执行。
-// autocorrect 只读原文不做 AST 分析，空 Program 即可。
-const textParser = {
-  parseForESLint(text) {
-    return {
-      ast: {
-        type: 'Program',
-        body: [],
-        tokens: [],
-        comments: [],
-        start: 0,
-        end: text.length,
-        range: [0, text.length],
-        loc: {
-          start: { line: 1, column: 0 },
-          end: { line: 1, column: 0 },
-        },
-      },
-      scopeManager: null,
-      visitorKeys: {
-        Program: ['body'],
-      },
-    }
-  },
-}
-
 export default withNuxt(
   antfu({
     unocss: true,
@@ -44,6 +17,12 @@ export default withNuxt(
        * By default uses Prettier
        */
       html: true,
+      /**
+       * Format Markdown files
+       * Supports Prettier and dprint
+       * By default uses Prettier
+       */
+      markdown: 'prettier',
     },
     ignores: [],
   }),
@@ -58,9 +37,6 @@ export default withNuxt(
   // Markdown 中文排版规则自动修复
   {
     files: ['**/*.md', '*.md'],
-    languageOptions: {
-      parser: textParser,
-    },
     plugins: {
       autocorrect,
     },

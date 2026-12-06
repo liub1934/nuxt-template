@@ -74,29 +74,29 @@ nuxt-template/
 
 定义在 `app/assets/main.css`，`.dark` 下整套换值，组件无需写 `dark:` 变体。
 
-| Token | 用途 | 示例 |
-| --- | --- | --- |
-| `page` | 页面底色（通道值，支持透明度修饰） | `bg-page`、`bg-page/90` |
-| `surface` | 卡片 / 浮层表面 | `bg-surface` |
-| `subtle` | 次级背景（内嵌区域） | `bg-subtle` |
-| `hover` | 交互悬停背景 | `hover:bg-hover` |
-| `line` | 边框 / 分割线 | `border-line` |
-| `ink` | 主要文字 | `text-ink` |
-| `ink-muted` | 次要文字 | `text-ink-muted` |
-| `ink-faint` | 弱化文字 / 占位符 | `text-ink-faint` |
+| Token       | 用途                               | 示例                    |
+| ----------- | ---------------------------------- | ----------------------- |
+| `page`      | 页面底色（通道值，支持透明度修饰） | `bg-page`、`bg-page/90` |
+| `surface`   | 卡片 / 浮层表面                    | `bg-surface`            |
+| `subtle`    | 次级背景（内嵌区域）               | `bg-subtle`             |
+| `hover`     | 交互悬停背景                       | `hover:bg-hover`        |
+| `line`      | 边框 / 分割线                      | `border-line`           |
+| `ink`       | 主要文字                           | `text-ink`              |
+| `ink-muted` | 次要文字                           | `text-ink-muted`        |
+| `ink-faint` | 弱化文字 / 占位符                  | `text-ink-faint`        |
 
 ### 动态色（primary / success / error / warning 各一套）
 
 基色运行时可改（取色器），以下类名全部实时联动。
 
-| 类名模式 | 含义 | 示例 |
-| --- | --- | --- |
-| `bg-{name}` / `text-{name}` / `border-{name}` | 语义基色（light 取 600、dark 取 400 档） | `bg-primary text-on-primary` |
-| `bg-{name}-hover` | 悬停态（明暗各一份预计算值） | `hover:bg-primary-hover` |
-| `text-on-{name}` | 实色背景上的前景色（按对比度自动取白/黑） | `bg-primary text-on-primary` |
-| `bg-{name}-fade` | 12% 透明浅色底，常配 `text-{name}` | `bg-primary-fade text-primary` |
-| `bg-{name}/{opacity}` | 透明度修饰符（如 `/50`） | `bg-primary/50`、`ring-primary/20` |
-| `bg-{name}-{50..900}` | 10 档色阶 | `bg-primary-100`、`text-error-700` |
+| 类名模式                                      | 含义                                      | 示例                               |
+| --------------------------------------------- | ----------------------------------------- | ---------------------------------- |
+| `bg-{name}` / `text-{name}` / `border-{name}` | 语义基色（light 取 600、dark 取 400 档）  | `bg-primary text-on-primary`       |
+| `bg-{name}-hover`                             | 悬停态（明暗各一份预计算值）              | `hover:bg-primary-hover`           |
+| `text-on-{name}`                              | 实色背景上的前景色（按对比度自动取白/黑） | `bg-primary text-on-primary`       |
+| `bg-{name}-fade`                              | 12% 透明浅色底，常配 `text-{name}`        | `bg-primary-fade text-primary`     |
+| `bg-{name}/{opacity}`                         | 透明度修饰符（如 `/50`）                  | `bg-primary/50`、`ring-primary/20` |
+| `bg-{name}-{50..900}`                         | 10 档色阶                                 | `bg-primary-100`、`text-error-700` |
 
 将 `{name}` 替换为 `primary` / `success` / `error` / `warning` 即可。注意色阶类（`-50`~`-900`）因 UnoCSS 源码扫描限制必须写成完整静态字符串，动态拼接的 class 不会被生成。
 
