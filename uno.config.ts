@@ -46,9 +46,12 @@ export default defineConfig({
       'subtle': 'var(--color-subtle)',
       'hover': 'var(--color-hover)',
       'line': 'var(--color-line)',
+      'line-strong': 'var(--color-line-strong)',
       'ink': 'var(--color-ink)',
       'ink-muted': 'var(--color-ink-muted)',
       'ink-faint': 'var(--color-ink-faint)',
+      'ink-disabled': 'var(--color-ink-disabled)',
+      'overlay': 'var(--color-overlay)',
 
       // 前景色：实色背景上的文字色，按对比度明暗翻转（见 color.ts）
       'on-primary': 'var(--color-on-primary)',

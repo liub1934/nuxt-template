@@ -76,9 +76,12 @@
   --color-subtle: rgb(249 250 251);
   --color-hover: rgb(243 244 246);
   --color-line: rgb(228 228 231);
+  --color-line-strong: rgb(212 212 216);
   --color-ink: rgb(24 24 27);
   --color-ink-muted: rgb(113 113 122);
   --color-ink-faint: rgb(161 161 170);
+  --color-ink-disabled: rgb(212 212 216);
+  --color-overlay: rgb(9 9 11 / 0.4);
 
   --color-primary: var(--color-primary-600);
   --color-success: var(--color-success-600);
@@ -143,9 +146,12 @@ html {
   --color-subtle: rgb(24 24 27 / 0.6);
   --color-hover: rgb(39 39 42);
   --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.16);
   --color-ink: rgb(244 244 245);
   --color-ink-muted: rgb(161 161 170);
   --color-ink-faint: rgb(113 113 122);
+  --color-ink-disabled: rgb(82 82 91);
+  --color-overlay: rgb(0 0 0 / 0.6);
 
   /* 色阶本身不动，只换语义层取值 */
   --color-primary: var(--color-primary-400);

@@ -36,7 +36,7 @@ nuxt-template/
 │   │       ├── ThemeDemo.vue        # 主题演示页：Token 分层、四色色阶、颜色体验区
 │   │       ├── ColorScale.vue       # 单色色阶卡（11 档 + 语义样例，前景色自适应）
 │   │       ├── ColorPicker.vue      # 单色取色器
-│   │       ├── ThemePlayground.vue  # 静态语义 Token 体验区（文字三级色 + 背景四件套）
+│   │       ├── ThemePlayground.vue  # 静态语义 Token 体验区（文字四级色、背景四件套、边框与遮罩）
 │   │       └── CopyVarsButton.vue   # 一键复制全部动态颜色的 CSS 变量声明
 │   ├── layouts/
 │   │   └── default.vue              # 默认布局（页面底色 + 顶栏 + 内容区）
@@ -74,16 +74,19 @@ nuxt-template/
 
 定义在 `app/assets/main.css`，`.dark` 下整套换值，组件无需写 `dark:` 变体。
 
-| Token       | 用途                               | 示例                    |
-| ----------- | ---------------------------------- | ----------------------- |
-| `page`      | 页面底色（通道值，支持透明度修饰） | `bg-page`、`bg-page/90` |
-| `surface`   | 卡片 / 浮层表面                    | `bg-surface`            |
-| `subtle`    | 次级背景（内嵌区域）               | `bg-subtle`             |
-| `hover`     | 交互悬停背景                       | `hover:bg-hover`        |
-| `line`      | 边框 / 分割线                      | `border-line`           |
-| `ink`       | 主要文字                           | `text-ink`              |
-| `ink-muted` | 次要文字                           | `text-ink-muted`        |
-| `ink-faint` | 弱化文字 / 占位符                  | `text-ink-faint`        |
+| Token          | 用途                               | 示例                    |
+| -------------- | ---------------------------------- | ----------------------- |
+| `page`         | 页面底色（通道值，支持透明度修饰） | `bg-page`、`bg-page/90` |
+| `surface`      | 卡片 / 浮层表面                    | `bg-surface`            |
+| `subtle`       | 次级背景（内嵌区域）               | `bg-subtle`             |
+| `hover`        | 交互悬停背景                       | `hover:bg-hover`        |
+| `line`         | 边框 / 分割线                      | `border-line`           |
+| `line-strong`  | 加重边框（如输入框）               | `border-line-strong`    |
+| `ink`          | 主要文字                           | `text-ink`              |
+| `ink-muted`    | 次要文字                           | `text-ink-muted`        |
+| `ink-faint`    | 弱化文字 / 占位符                  | `text-ink-faint`        |
+| `ink-disabled` | 禁用文字                           | `text-ink-disabled`     |
+| `overlay`      | 弹窗 / 抽屉遮罩                    | `bg-overlay`            |
 
 ### 动态色（primary / success / error / warning 各一套）
 
@@ -99,6 +102,20 @@ nuxt-template/
 | `bg-{name}-{50..950}`                         | 11 档色阶                                 | `bg-primary-100`、`text-error-700` |
 
 将 `{name}` 替换为 `primary` / `success` / `error` / `warning` 即可。注意色阶类（`-50`~`-950`）因 UnoCSS 源码扫描限制必须写成完整静态字符串，动态拼接的 class 不会被生成。
+
+### 常见需求对照
+
+记不住类名时查这里。用法别名不进代码层 —— 同一个值只有一个类名，避免两种写法并存。
+
+| 想要什么   | 用什么类名           |
+| ---------- | -------------------- |
+| 占位符文字 | `text-ink-faint`     |
+| 禁用文字   | `text-ink-disabled`  |
+| 链接       | `text-primary`       |
+| 选中底     | `bg-primary-fade`    |
+| 悬停底     | `hover:bg-hover`     |
+| 加重边框   | `border-line-strong` |
+| 弹窗遮罩   | `bg-overlay`         |
 
 ## 约定
 
