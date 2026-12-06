@@ -45,7 +45,6 @@ const tokenChain = [
             变体。
           </p>
         </div>
-        <HeroSwatches :demos="demos" />
       </div>
       <div class="flex flex-wrap gap-2">
         <span
