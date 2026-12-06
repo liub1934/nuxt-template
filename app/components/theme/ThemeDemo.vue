@@ -111,7 +111,5 @@ const tokenChain = [
         />
       </div>
     </section>
-
-    <ComponentPreview />
   </div>
 </template>
