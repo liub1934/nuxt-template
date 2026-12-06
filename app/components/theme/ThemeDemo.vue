@@ -9,7 +9,6 @@ const demoMeta: Record<ThemeColorName, { label: string, icon: string, en: string
   warning: { label: '警告', icon: 'lucide:triangle-alert', en: 'Warning' },
 }
 
-// 从 meta 派生展示列表，保证与配置颜色一一对应
 const demos = (Object.keys(demoMeta) as ThemeColorName[]).map(name => ({
   name,
   ...demoMeta[name],
@@ -32,7 +31,6 @@ const tokenChain = [
 
 <template>
   <div class="mx-auto max-w-5xl px-5 py-10 space-y-10">
-    <!-- Hero：色块即入口，点一下全局即时变色 -->
     <section class="space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-8">
         <div class="max-w-xl space-y-4">
@@ -87,7 +85,6 @@ const tokenChain = [
       </div>
     </section>
 
-    <!-- 工作台：页面主角 -->
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">

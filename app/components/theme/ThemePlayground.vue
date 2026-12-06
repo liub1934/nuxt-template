@@ -1,16 +1,11 @@
 <script lang="ts" setup>
-// 静态语义 Token 体验区（对应 README「颜色类名速查」）：
-// 文字三级色 ink / ink-muted / ink-faint + 背景四件套 page / surface / subtle / hover
-// 明暗主题下整套自动换值，无需 dark: 变体
-
-// 文字三级色示例
+// 静态语义 Token 体验区：类名与 README「颜色类名速查」一一对应
 const textLevels = [
   { cls: 'text-ink', label: '主要文字' },
   { cls: 'text-ink-muted', label: '次要文字' },
   { cls: 'text-ink-faint', label: '弱化文字' },
 ]
 
-// 背景四件套：各自的角色说明
 const bgTokens = [
   { cls: 'bg-page', name: '页面底色', desc: '最外层画布，滚动回弹也不露底' },
   { cls: 'bg-surface', name: '卡片表面', desc: '卡片、浮层等承载内容的表面' },
@@ -31,7 +26,6 @@ const bgTokens = [
     </div>
 
     <div class="grid gap-4 md:grid-cols-2">
-      <!-- 文字颜色 -->
       <div class="border border-line rounded-xl bg-surface p-5 space-y-4">
         <div>
           <h3 class="text-ink font-medium">
@@ -60,7 +54,6 @@ const bgTokens = [
         </div>
       </div>
 
-      <!-- 背景颜色 -->
       <div class="border border-line rounded-xl bg-surface p-5 space-y-4">
         <div>
           <h3 class="text-ink font-medium">

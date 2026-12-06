@@ -4,7 +4,6 @@ import { computeColorVars } from './color'
 
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i
 
-/** 校验任意 hex 颜色值（对所有动态颜色通用） */
 export function isColor(value: string | null | undefined): value is string {
   return !!value && COLOR_PATTERN.test(value)
 }
@@ -34,13 +33,10 @@ export function createThemeRestoreScript(config: typeof themeConfig): string {
     + `}})()`
 }
 
-/** 颜色配置项的字段 */
 type ColorConfig = (typeof themeConfig.colors)[ThemeColorName]
 
-/** 持久化值：按颜色名索引，统一存于 storageKey 一个键下 */
 type StoredColors = Partial<Record<ThemeColorName, string>>
 
-/** 读取整份颜色存储；损坏或不可用时视为空 */
 function readStoredColors(): StoredColors {
   try {
     const raw = localStorage.getItem(themeConfig.storageKey)
@@ -56,7 +52,6 @@ function readStoredColors(): StoredColors {
   }
 }
 
-/** 写入整份颜色存储；隐私模式或配额满时忽略 */
 function writeStoredColors(colors: StoredColors) {
   try {
     localStorage.setItem(themeConfig.storageKey, JSON.stringify(colors))
@@ -66,7 +61,6 @@ function writeStoredColors(colors: StoredColors) {
   }
 }
 
-/** 读取某颜色；无效值回退到配置默认色 */
 export function getColor(name: ThemeColorName): string {
   const cfg = themeConfig.colors[name] as ColorConfig
   const color = readStoredColors()[name]
@@ -75,14 +69,12 @@ export function getColor(name: ThemeColorName): string {
     : cfg.defaultColor
 }
 
-/** 把某颜色的基色、全套色阶与 hover 明暗值写入 CSS 变量 */
 function applyColorVars(name: ThemeColorName, hex: string) {
   const cfg = themeConfig.colors[name] as ColorConfig
   for (const [varName, value] of computeColorVars(name, cfg.cssVar, hex))
     document.documentElement.style.setProperty(varName, value)
 }
 
-/** 设置某颜色：重算整套色阶写入 CSS 变量并持久化，非法值忽略 */
 export function setColor(name: ThemeColorName, color: string) {
   if (!isColor(color))
     return
@@ -92,7 +84,6 @@ export function setColor(name: ThemeColorName, color: string) {
   writeStoredColors(colors)
 }
 
-/** 重置某颜色到配置默认色 */
 export function resetColor(name: ThemeColorName) {
   const cfg = themeConfig.colors[name] as ColorConfig
   applyColorVars(name, cfg.defaultColor)

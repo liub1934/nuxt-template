@@ -81,7 +81,6 @@
   --color-ink-muted: rgb(113 113 122);
   --color-ink-faint: rgb(161 161 170);
 
-  /* 动态色语义层：指向各色阶，明暗各一套 */
   --color-primary: var(--color-primary-600);
   --color-success: var(--color-success-600);
   --color-error: var(--color-error-600);

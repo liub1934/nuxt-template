@@ -5,7 +5,6 @@ function channelColor(name: string): string {
   return `rgb(var(--color-${name}) / <alpha-value>)`
 }
 
-/** 由基色名生成语义层 + 50~900 全套色阶映射（值指向 CSS 通道变量） */
 function colorScales(name: string): Record<string, string> {
   const result: Record<string, string> = {
     [name]: channelColor(name),
@@ -58,8 +57,6 @@ export default defineConfig({
       'on-error': 'var(--color-on-error)',
       'on-warning': 'var(--color-on-warning)',
 
-      // 动态色阶：primary/success/error/warning，语义层 + 50~900 全套
-      // 由对应基色经 oklab 派生（见 utils/color.ts）
       ...colorScales('primary'),
       ...colorScales('success'),
       ...colorScales('error'),

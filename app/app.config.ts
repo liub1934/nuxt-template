@@ -18,7 +18,6 @@
  * app/utils/theme.ts，均不放这里。
  */
 export const themeConfig = {
-  /** 所有动态颜色共用的 localStorage 键 */
   storageKey: 'app-theme-color',
   colors: {
     primary: {
@@ -40,7 +39,6 @@ export const themeConfig = {
   },
 } as const
 
-/** 配置中声明的颜色名，新增颜色后自动扩展 */
 export type ThemeColorName = keyof typeof themeConfig.colors
 
 export default defineAppConfig({

@@ -9,16 +9,9 @@
  * 把它 toString 后内联，两处共用同一份算法，保证首屏与交互结果一致。
  */
 
-/**
- * 计算某基色的全部 CSS 变量赋值（自包含，可 toString 内联）。
- *
- * @param name    语义色名，如 'primary'
- * @param baseVar 基色 CSS 变量名，如 '--primary'
- * @param hex     基色 hex（#rrggbb）
- * @returns [varName, value] 数组，value 均为 "r g b" 通道串
- */
+/** 计算某基色的全部 CSS 变量赋值；刻意自包含，供 toString 内联进恢复脚本 */
 export function computeColorVars(name: string, baseVar: string, hex: string): Array<[string, string]> {
-  // ---- 全部辅助函数内聚于此，保证 toString() 后可直接执行 ----
+  // 辅助函数内聚于此：函数体会被 toString 原样内联，外部依赖会丢失
 
   function hexToRgb(value: string): [number, number, number] {
     const m = /^#([\da-f]{6})$/i.exec(value)
@@ -178,7 +171,6 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
     }
   })
 
-  // 前景色：明暗语义层各自的最优白/黑前景，由 CSS 按主题引用
   vars.push([
     `--color-${name}-on-light`,
     hexToChannels(bestFg(lightBg)),
@@ -188,7 +180,7 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
     hexToChannels(bestFg(darkBg)),
   ])
 
-  // hover：light 86% 混黑、dark 84% 混白，各写一份由 CSS 按主题引用
+  // hover 明暗各写一份，CSS 按主题引用对应一份
   vars.push([
     `--color-${name}-hover-light`,
     hexToChannels(mixOklab('#000000', 0.86)),
