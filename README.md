@@ -6,7 +6,7 @@
 
 - Nuxt 4.7 / Vue 3.5 / Nitro 2.14 / Vite 8.4
 - UnoCSS 66 + `@unocss/preset-wind3`（wind3 用传统 `rgb()`，不依赖 `color-mix`/`oklch`，兼容性更好）
-- `@nuxtjs/color-mode`、`@nuxt/icon`（Lucide）、`@vueuse/nuxt`
+- `@nuxtjs/color-mode`、`@nuxt/icon`（Lucide）、`@unocss/reset`（CSS reset，UnoCSS 默认不内置）
 - pnpm 管理依赖，ESLint 使用 antfu + Nuxt 规则
 
 ## 快速开始
@@ -26,7 +26,7 @@ pnpm lint:fix
 | --- | --- |
 | `app/app.vue` | 应用入口，包裹 `NuxtLayout` 与 `NuxtPage`（keepalive 上限 5） |
 | `app/layouts/default.vue` | 默认布局，右上角放置主题切换器 |
-| `app/pages/index/index.vue` | 首页，仅渲染 `ThemeDemo` 演示组件 |
+| `app/pages/index.vue` | 首页，仅渲染 `ThemeDemo` 演示组件 |
 | `app/components/theme/ThemeDemo.vue` | 主题演示：语义 Token、四色色阶（每张卡内嵌取色器） |
 | `app/components/theme/ColorScale.vue` | 单色色阶卡（10 档 + 语义 pill） |
 | `app/components/theme/ColorPicker.vue` | 单色取色器 |
@@ -47,9 +47,42 @@ pnpm lint:fix
 
 主题偏好由 `@nuxtjs/color-mode` 管理。动态色在 `app/app.vue` 中通过 `useAppConfig()` 取得配置，用 `useHead()` 于 SSR 阶段内联恢复脚本：水合前从本地存储读取并写入对应 CSS 变量，无有效存储值时写入配置默认色，避免刷新时闪现默认色；脚本源码由 `app/utils/theme.ts` 生成，与取色器共用同一套配置、存储键和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
 
-可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 localStorage 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。有 Nuxt 上下文处（组件、`app.vue`）通过 `useAppConfig().theme` 获取配置；`app/utils/theme.ts` 的工具函数在事件回调中执行、无 Nuxt 上下文，因此直接 import 同一文件的 `themeConfig`，并提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`；`getPrimaryColor` 等主色系列函数只是 `name = 'primary'` 的便捷封装。
+可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 localStorage 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。有 Nuxt 上下文处（组件、`app.vue`）通过 `useAppConfig().theme` 获取配置；`app/utils/theme.ts` 的工具函数在事件回调中执行、无 Nuxt 上下文，因此直接 import 同一文件的 `themeConfig`，并提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`。
 
 新增一种可切换颜色：在 `app/app.config.ts` 的 `colors` 下加一项 → 在 `main.css` 定义对应通道变量与 10 档色阶静态兜底、明暗两套语义 Token 与 hover 双份值 → 在 UnoCSS `theme.colors` 用 `colorScales(name)` 生成映射 → 在 `ThemeDemo.vue` 的 `demoMeta` 补展示项。注意 `main.css` 中 `:root` 的静态通道值是 SSR 首屏兜底，修改配置默认色时也应同步对应值，以免服务端输出与实际不一致。
+
+## 颜色类名速查
+
+所有颜色都映射在 `uno.config.ts` 的 `theme.colors`，可直接用于 `bg-` / `text-` / `border-` / `ring-` / `divide-` / `outline-` / `accent-` 等工具类前缀。
+
+### 静态语义色（明暗自动切换）
+
+定义在 `app/assets/main.css`，`.dark` 下整套换值，组件无需写 `dark:` 变体。
+
+| Token | 用途 | 示例 |
+| --- | --- | --- |
+| `page` | 页面底色 | `bg-page` |
+| `surface` | 卡片 / 浮层表面 | `bg-surface` |
+| `subtle` | 次级背景（内嵌区域） | `bg-subtle` |
+| `hover` | 交互悬停背景 | `hover:bg-hover` |
+| `line` | 边框 / 分割线 | `border-line` |
+| `ink` | 主要文字 | `text-ink` |
+| `ink-muted` | 次要文字 | `text-ink-muted` |
+| `ink-faint` | 弱化文字 / 占位符 | `text-ink-faint` |
+
+### 动态色（primary / success / error / warning 各一套）
+
+基色运行时可改（取色器），以下类名全部实时联动。
+
+| 类名模式 | 含义 | 示例 |
+| --- | --- | --- |
+| `bg-{name}` / `text-{name}` / `border-{name}` | 语义基色（light 取 600、dark 取 400 档） | `bg-primary text-white` |
+| `bg-{name}-hover` | 悬停态（明暗各一份预计算值） | `hover:bg-primary-hover` |
+| `bg-{name}-fade` | 12% 透明浅色底，常配 `text-{name}` | `bg-primary-fade text-primary` |
+| `bg-{name}/{opacity}` | 透明度修饰符（如 `/50`） | `bg-primary/50`、`ring-primary/20` |
+| `bg-{name}-{50..900}` | 10 档色阶 | `bg-primary-100`、`text-error-700` |
+
+将 `{name}` 替换为 `primary` / `success` / `error` / `warning` 即可。注意色阶类（`-50`~`-900`）因 UnoCSS 源码扫描限制必须写成完整静态字符串，动态拼接的 class 不会被生成。
 
 ## 约定
 
