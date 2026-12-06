@@ -16,14 +16,14 @@ const demos = (Object.keys(demoMeta) as ThemeColorName[]).map(name => ({
 
 const features = [
   { label: '4 组语义色', icon: 'lucide:swatch-book' },
-  { label: '50–900 色阶', icon: 'lucide:chart-no-axes-column-increasing' },
+  { label: '50–950 色阶', icon: 'lucide:chart-no-axes-column-increasing' },
   { label: '明暗双主题', icon: 'lucide:contrast' },
   { label: '本地持久化', icon: 'lucide:hard-drive-download' },
 ]
 
 const tokenChain = [
   { text: '--primary', hint: '基色' },
-  { text: '50–900', hint: '色阶派生' },
+  { text: '50–950', hint: '色阶派生' },
   { text: '--color-*', hint: '语义层' },
   { text: 'bg-primary', hint: '组件类名' },
 ]
@@ -38,7 +38,7 @@ const tokenChain = [
             一套基色，驱动整个界面
           </h1>
           <p class="text-sm text-ink-muted leading-relaxed md:text-base">
-            改动一个主色，50–900 色阶与所有语义 token 实时重算。明暗双主题、偏好本地持久化，组件里无需再写
+            改动一个主色，50–950 色阶与所有语义 token 实时重算。明暗双主题、偏好本地持久化，组件里无需再写
             <code class="rounded bg-primary-fade px-1.5 py-0.5 text-xs text-primary">dark:</code>
             变体。
           </p>

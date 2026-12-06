@@ -23,6 +23,7 @@ function colorScales(name: string): Record<string, string> {
     700,
     800,
     900,
+    950,
   ]
   for (const step of steps)
     result[`${name}-${step}`] = channelColor(`${name}-${step}`)

@@ -8,9 +8,9 @@ useHead({
     ? `${title} · Nuxt Template`
     : 'Nuxt Template'),
   meta: [
-    { name: 'description', content: '动态主题系统：一套基色驱动整个界面，50–900 色阶实时重算，明暗双主题与本地持久化。' },
+    { name: 'description', content: '动态主题系统：一套基色驱动整个界面，50–950 色阶实时重算，明暗双主题与本地持久化。' },
     { property: 'og:title', content: 'Nuxt Template' },
-    { property: 'og:description', content: '动态主题系统：一套基色驱动整个界面，50–900 色阶实时重算。' },
+    { property: 'og:description', content: '动态主题系统：一套基色驱动整个界面，50–950 色阶实时重算。' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary' },
   ],

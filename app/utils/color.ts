@@ -112,7 +112,7 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
       : '#09090b'
   }
 
-  // 色阶混色配比，与 main.css 保持一致：50~400 混白、500 锚点、600~900 混黑
+  // 色阶混色配比，与 main.css 保持一致：50~400 混白、500 锚点、600~950 混黑
   const ratios = [
     0.1,
     0.2,
@@ -124,6 +124,7 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
     0.74,
     0.6,
     0.46,
+    0.32,
   ]
   const steps = [
     50,
@@ -136,6 +137,7 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
     700,
     800,
     900,
+    950,
   ]
 
   const vars: Array<[string, string]> = [

@@ -27,6 +27,7 @@ const steps = [
   '700',
   '800',
   '900',
+  '950',
 ] as const
 
 // Record 约束：新增颜色缺映射会类型报错
@@ -42,6 +43,7 @@ const scales: Record<ThemeColorName, readonly string[]> = {
     'bg-primary-700',
     'bg-primary-800',
     'bg-primary-900',
+    'bg-primary-950',
   ],
   success: [
     'bg-success-50',
@@ -54,6 +56,7 @@ const scales: Record<ThemeColorName, readonly string[]> = {
     'bg-success-700',
     'bg-success-800',
     'bg-success-900',
+    'bg-success-950',
   ],
   error: [
     'bg-error-50',
@@ -66,6 +69,7 @@ const scales: Record<ThemeColorName, readonly string[]> = {
     'bg-error-700',
     'bg-error-800',
     'bg-error-900',
+    'bg-error-950',
   ],
   warning: [
     'bg-warning-50',
@@ -78,6 +82,7 @@ const scales: Record<ThemeColorName, readonly string[]> = {
     'bg-warning-700',
     'bg-warning-800',
     'bg-warning-900',
+    'bg-warning-950',
   ],
 }
 
@@ -121,7 +126,7 @@ const enLabel = computed(() => enLabels[props.name])
           {{ label }} · {{ enLabel }}
         </h2>
         <p class="mt-0.5 text-[11px] text-ink-muted">
-          {{ name }}-50 → 900，由 --{{ name }} 经 oklab 派生
+          {{ name }}-50 → 950，由 --{{ name }} 经 oklab 派生
         </p>
       </div>
       <Icon
@@ -139,7 +144,7 @@ const enLabel = computed(() => enLabels[props.name])
     </div>
 
     <div class="space-y-1.5">
-      <div class="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
+      <div class="grid grid-cols-5 gap-1.5 lg:grid-cols-11 sm:grid-cols-6">
         <div
           v-for="(cls, i) in scaleClasses"
           :key="steps[i]"
