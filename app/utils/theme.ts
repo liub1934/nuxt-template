@@ -100,3 +100,21 @@ export function resetColor(name: ThemeColorName) {
   delete colors[name]
   writeStoredColors(colors)
 }
+
+/**
+ * 生成当前主题全部动态颜色的 CSS 变量声明（基色 + 50~900 色阶 + hover 明暗值），
+ * 供「复制 CSS 变量」一键取走。值均为 "r g b" 通道串，与 main.css 格式一致。
+ */
+export function buildThemeVarsCss(): string {
+  const lines: string[] = [
+    '/* 动态色变量，"r g b" 通道格式，配合 rgb(var(--x) / alpha) 使用 */',
+    ':root {',
+  ]
+  for (const [name, cfg] of Object.entries(themeConfig.colors)) {
+    lines.push(`  /* ${name} */`)
+    for (const [varName, value] of computeColorVars(name, cfg.cssVar, getColor(name as ThemeColorName)))
+      lines.push(`  ${varName}: ${value};`)
+  }
+  lines.push('}')
+  return lines.join('\n')
+}

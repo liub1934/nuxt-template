@@ -99,6 +99,28 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
     ])
   }
 
+  function relLuminance(value: string): number {
+    const [r, g, b] = hexToRgb(value)
+    return 0.2126 * srgbToLinear(r / 255)
+      + 0.7152 * srgbToLinear(g / 255)
+      + 0.0722 * srgbToLinear(b / 255)
+  }
+
+  function contrastRatio(a: string, b: string): number {
+    const la = relLuminance(a)
+    const lb = relLuminance(b)
+    const hi = Math.max(la, lb)
+    const lo = Math.min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
+  }
+
+  /** 实色背景上的前景色：白/黑中取对比度更高者，保证明暗两主题都够读 */
+  function bestFg(bg: string): string {
+    return contrastRatio(bg, '#ffffff') >= contrastRatio(bg, '#09090b')
+      ? '#ffffff'
+      : '#09090b'
+  }
+
   // 与 main.css 完全一致的色阶配比：50~400 混白、500 锚点、600~900 混黑
   const ratios = [
     0.1,
@@ -131,6 +153,9 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
       hexToChannels(hex),
     ],
   ]
+  // 语义层取值：light 用 600、dark 用 400，记录两者供前景色对比计算
+  let lightBg = hex
+  let darkBg = hex
   ratios.forEach((pct, i) => {
     if (i === 5) {
       vars.push([
@@ -142,12 +167,26 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
       const mixed = mixOklab(i < 5
         ? '#ffffff'
         : '#000000', pct)
+      if (i === 4)
+        darkBg = mixed
+      if (i === 6)
+        lightBg = mixed
       vars.push([
         `--color-${name}-${steps[i]}`,
         hexToChannels(mixed),
       ])
     }
   })
+
+  // 前景色：明暗语义层各自的最优白/黑前景，由 CSS 按主题引用
+  vars.push([
+    `--color-${name}-on-light`,
+    hexToChannels(bestFg(lightBg)),
+  ])
+  vars.push([
+    `--color-${name}-on-dark`,
+    hexToChannels(bestFg(darkBg)),
+  ])
 
   // hover：light 86% 混黑、dark 84% 混白，各写一份由 CSS 按主题引用
   vars.push([

@@ -32,35 +32,20 @@ const tokenChain = [
 
 <template>
   <div class="mx-auto max-w-5xl px-5 py-10 space-y-10">
-    <!-- Hero -->
-    <section class="space-y-5">
-      <div class="flex items-center gap-2 text-xs text-ink-faint font-medium tracking-widest uppercase">
-        <Icon
-          name="lucide:sparkles"
-          class="size-3.5"
-        />
-        Design tokens · 设计令牌
-      </div>
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <div class="max-w-xl space-y-3">
-          <h1 class="text-3xl font-semibold leading-tight">
+    <!-- Hero：色块即入口，点一下全局即时变色 -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <div class="max-w-xl space-y-4">
+          <h1 class="text-4xl font-semibold leading-[1.15] tracking-tight md:text-5xl">
             一套基色，驱动整个界面
           </h1>
-          <p class="text-sm text-ink-muted leading-relaxed">
+          <p class="text-sm text-ink-muted leading-relaxed md:text-base">
             改动一个主色，50–900 色阶与所有语义 token 实时重算。明暗双主题、偏好本地持久化，组件里无需再写
             <code class="rounded bg-primary-fade px-1.5 py-0.5 text-xs text-primary">dark:</code>
             变体。
           </p>
         </div>
-        <div class="flex gap-2">
-          <span
-            v-for="demo in demos"
-            :key="demo.name"
-            class="size-9 rounded-lg ring-1 ring-black/5"
-            :style="{ backgroundColor: `rgb(var(--color-${demo.name}-500))` }"
-            :title="`${demo.label} ${demo.en}`"
-          />
-        </div>
+        <HeroSwatches :demos="demos" />
       </div>
       <div class="flex flex-wrap gap-2">
         <span
@@ -77,19 +62,13 @@ const tokenChain = [
       </div>
     </section>
 
-    <!-- Token chain -->
-    <section class="border border-line rounded-xl bg-subtle p-5 space-y-4">
-      <div class="flex items-center gap-2">
-        <Icon
-          name="lucide:workflow"
-          class="size-4 text-primary"
-        />
-        <h2 class="font-medium">
+    <!-- 语义 token 分层：安静的内联说明，不与工作台抢视觉权重 -->
+    <section class="border-t border-line pt-6 space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <h2 class="text-sm font-medium">
           语义 Token 分层
         </h2>
-        <span class="text-xs text-ink-faint font-normal">
-          基色 → 色阶 → 语义层 → 组件
-        </span>
+        <span class="text-xs text-ink-muted">基色 → 色阶 → 语义层 → 组件，一层对应一层</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <template
@@ -98,26 +77,29 @@ const tokenChain = [
         >
           <div class="flex flex-col items-start gap-1">
             <code class="rounded-md bg-primary-fade px-2.5 py-1 text-xs text-primary font-mono">{{ token.text }}</code>
-            <span class="pl-0.5 text-[11px] text-ink-faint">{{ token.hint }}</span>
+            <span class="pl-0.5 text-[11px] text-ink-muted">{{ token.hint }}</span>
           </div>
           <Icon
             v-if="i < tokenChain.length - 1"
             name="lucide:arrow-right"
-            class="size-4 shrink-0 text-ink-faint"
+            class="size-4 shrink-0 text-ink-muted max-sm:hidden"
           />
         </template>
       </div>
     </section>
 
-    <!-- Workbench -->
+    <!-- 工作台：页面主角 -->
     <section class="space-y-4">
-      <div class="flex items-baseline gap-3">
-        <h2 class="text-lg font-semibold">
-          色阶工作台
-        </h2>
-        <span class="text-sm text-ink-muted">
-          每组色阶只有一个真相，改色即看对比
-        </span>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h2 class="text-lg font-semibold">
+            色阶工作台
+          </h2>
+          <span class="text-sm text-ink-muted">
+            每组色阶只有一个真相，改色即看对比
+          </span>
+        </div>
+        <CopyVarsButton />
       </div>
       <div class="grid gap-4 sm:grid-cols-2">
         <ColorScale

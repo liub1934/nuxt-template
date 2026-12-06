@@ -33,18 +33,17 @@ function colorScales(name: string): Record<string, string> {
 export default defineConfig({
   presets: [
     presetWind3({
-      preflights: {
-        reset: true,
-      },
       // 暗黑模式：跟随 `@nuxtjs/color-mode` 加在 <html> 上的 `.dark` class
       dark: 'class',
     }),
   ],
   theme: {
     colors: {
-      // 静态语义 token：完整 rgb() 值，var() 直连（明暗两套，见 main.css）
-      // 一个 class 随主题自动切换，组件里不再写 dark:bg-xxx
-      'page': 'var(--color-page)',
+      // 静态语义 token：明暗两套，见 main.css。
+      // page 存通道值以支持 bg-page/90 透明度修饰（毛玻璃 header）；
+      // 其余为完整 rgb() 值，var() 直连。一个 class 随主题自动切换，
+      // 组件里不再写 dark:bg-xxx
+      'page': 'rgb(var(--color-page) / <alpha-value>)',
       'surface': 'var(--color-surface)',
       'subtle': 'var(--color-subtle)',
       'hover': 'var(--color-hover)',
@@ -52,6 +51,12 @@ export default defineConfig({
       'ink': 'var(--color-ink)',
       'ink-muted': 'var(--color-ink-muted)',
       'ink-faint': 'var(--color-ink-faint)',
+
+      // 前景色：实色背景上的文字色，明暗随对比度自动翻转（见 main.css / color.ts）
+      'on-primary': 'var(--color-on-primary)',
+      'on-success': 'var(--color-on-success)',
+      'on-error': 'var(--color-on-error)',
+      'on-warning': 'var(--color-on-warning)',
 
       // 动态色阶：primary/success/error/warning，语义层 + 50~900 全套
       // 由对应基色经 oklab 派生（见 utils/color.ts）

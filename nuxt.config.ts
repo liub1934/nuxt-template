@@ -13,7 +13,8 @@ export default defineNuxtConfig({
     },
   ],
   devtools: { enabled: true },
-  css: ['~/assets/main.css'],
+  // UnoCSS 默认不带 CSS reset，需显式引入（border-style/margin/button 重置）
+  css: ['@unocss/reset/tailwind.css', '~/assets/main.css'],
   compatibilityDate: '2026-11-28',
   eslint: {
     config: {

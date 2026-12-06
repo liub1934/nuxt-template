@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 const buttons = [
-  { label: '主要按钮', cls: 'bg-primary text-white' },
-  { label: '成功', cls: 'bg-success text-white' },
-  { label: '危险', cls: 'bg-error text-white' },
-  { label: '警告', cls: 'bg-warning text-white' },
+  { label: '主要按钮', cls: 'bg-primary text-on-primary' },
+  { label: '成功', cls: 'bg-success text-on-success' },
+  { label: '危险', cls: 'bg-error text-on-error' },
+  { label: '警告', cls: 'bg-warning text-on-warning' },
   { label: '次要按钮', cls: 'bg-primary-fade text-primary' },
 ]
 
@@ -27,13 +27,13 @@ const badges = [
           组件实时预览
         </h2>
       </div>
-      <span class="text-xs text-ink-faint">
+      <span class="text-xs text-ink-muted">
         换色后这里同步变化
       </span>
     </div>
 
     <div class="space-y-2.5">
-      <p class="text-[11px] text-ink-faint tracking-wide uppercase">
+      <p class="text-xs text-ink-muted font-medium">
         Buttons
       </p>
       <div class="flex flex-wrap gap-2">
@@ -41,7 +41,7 @@ const badges = [
           v-for="btn in buttons"
           :key="btn.label"
           type="button"
-          class="rounded-lg px-3.5 py-2 text-sm font-medium transition-transform active:translate-y-0 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 hover:-translate-y-0.5"
+          class="rounded-lg px-3.5 py-2 text-sm font-medium transition-transform active:translate-y-0 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 focus-visible:outline-solid hover:-translate-y-0.5"
           :class="btn.cls"
         >
           {{ btn.label }}
@@ -50,7 +50,7 @@ const badges = [
     </div>
 
     <div class="space-y-2.5">
-      <p class="text-[11px] text-ink-faint tracking-wide uppercase">
+      <p class="text-xs text-ink-muted font-medium">
         Status badges
       </p>
       <div class="flex flex-wrap gap-2">
@@ -67,7 +67,7 @@ const badges = [
     </div>
 
     <div class="space-y-2.5">
-      <p class="text-[11px] text-ink-faint tracking-wide uppercase">
+      <p class="text-xs text-ink-muted font-medium">
         Form controls
       </p>
       <div class="flex flex-wrap items-center gap-3">
@@ -75,16 +75,8 @@ const badges = [
           type="text"
           placeholder="搜索组件…"
           aria-label="搜索组件"
-          class="min-w-48 border border-line rounded-lg bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary placeholder:text-ink-faint focus:ring-2 focus:ring-primary/20"
+          class="min-w-48 border border-line rounded-lg bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-primary placeholder:text-ink-muted focus:ring-2 focus:ring-primary/20"
         />
-        <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-ink-muted">
-          <input
-            type="checkbox"
-            class="size-4 accent-primary"
-            checked
-          />
-          启用实时预览
-        </label>
       </div>
     </div>
   </section>

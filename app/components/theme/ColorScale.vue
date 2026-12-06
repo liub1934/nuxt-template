@@ -83,26 +83,26 @@ const scales: Record<ThemeColorName, readonly string[]> = {
 
 const semantic: Record<ThemeColorName, { base: string, hover: string, fade: string, half: string }> = {
   primary: {
-    base: 'bg-primary',
-    hover: 'bg-primary-hover',
+    base: 'bg-primary text-on-primary',
+    hover: 'bg-primary-hover text-on-primary',
     fade: 'bg-primary-fade text-primary',
     half: 'bg-primary/50 text-primary',
   },
   success: {
-    base: 'bg-success',
-    hover: 'bg-success-hover',
+    base: 'bg-success text-on-success',
+    hover: 'bg-success-hover text-on-success',
     fade: 'bg-success-fade text-success',
     half: 'bg-success/50 text-success',
   },
   error: {
-    base: 'bg-error',
-    hover: 'bg-error-hover',
+    base: 'bg-error text-on-error',
+    hover: 'bg-error-hover text-on-error',
     fade: 'bg-error-fade text-error',
     half: 'bg-error/50 text-error',
   },
   warning: {
-    base: 'bg-warning',
-    hover: 'bg-warning-hover',
+    base: 'bg-warning text-on-warning',
+    hover: 'bg-warning-hover text-on-warning',
     fade: 'bg-warning-fade text-warning',
     half: 'bg-warning/50 text-warning',
   },
@@ -120,13 +120,13 @@ const enLabel = computed(() => enLabels[props.name])
         <h2 class="text-sm font-medium leading-tight">
           {{ label }} · {{ enLabel }}
         </h2>
-        <p class="mt-0.5 text-[11px] text-ink-faint">
+        <p class="mt-0.5 text-[11px] text-ink-muted">
           {{ name }}-50 → 900，由 --{{ name }} 经 oklab 派生
         </p>
       </div>
       <Icon
         :name="icon"
-        class="size-4 shrink-0 text-ink-faint"
+        class="size-4 shrink-0 text-ink-muted"
       />
     </div>
 
@@ -143,42 +143,38 @@ const enLabel = computed(() => enLabels[props.name])
         <div
           v-for="(cls, i) in scaleClasses"
           :key="steps[i]"
-          class="h-9 rounded-md ring-1 ring-black/5"
-          :class="cls"
-        />
-      </div>
-      <div class="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
-        <span
-          v-for="step in steps"
-          :key="step"
-          class="text-center text-[10px] text-ink-faint"
+          class="space-y-1"
         >
-          {{ step }}
-        </span>
+          <div
+            class="h-9 rounded-md ring-1 ring-line"
+            :class="cls"
+          />
+          <span class="block text-center text-[11px] text-ink-muted">{{ steps[i] }}</span>
+        </div>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-2 pt-0.5">
       <span
-        class="rounded-full px-2.5 py-1 text-[11px] text-white font-medium"
+        class="rounded-full px-2.5 py-1 text-[11px] font-medium"
         :class="semanticClasses.base"
       >
         bg-{{ name }}
       </span>
       <span
-        class="rounded-full px-2.5 py-1 text-[11px] text-white font-medium"
+        class="rounded-full px-2.5 py-1 text-[11px] font-medium"
         :class="semanticClasses.hover"
       >
         hover
       </span>
       <span
-        class="rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-black/5"
+        class="rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-line"
         :class="semanticClasses.fade"
       >
         fade
       </span>
       <span
-        class="rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-black/5"
+        class="rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-line"
         :class="semanticClasses.half"
       >
         /50
