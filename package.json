@@ -27,6 +27,7 @@
     "@unocss/reset": "^66.13.1",
     "eslint": "^10.16.0",
     "eslint-plugin-autocorrect": "^0.3.0",
+    "eslint-plugin-format": "^2.0.1",
     "typescript": "^6.0.3",
     "unocss": "^66.13.0",
     "vue-tsc": "^3.3.14"
