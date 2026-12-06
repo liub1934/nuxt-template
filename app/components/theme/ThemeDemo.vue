@@ -110,5 +110,7 @@ const tokenChain = [
         />
       </div>
     </section>
+
+    <ThemePlayground />
   </div>
 </template>
