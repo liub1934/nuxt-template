@@ -22,22 +22,32 @@ pnpm lint:fix
 
 ## 目录结构
 
-| 路径 | 说明 |
-| --- | --- |
-| `app/app.vue` | 应用入口，包裹 `NuxtLayout` 与 `NuxtPage`（keepalive 上限 5） |
-| `app/layouts/default.vue` | 默认布局，右上角放置主题切换器 |
-| `app/pages/index.vue` | 首页，仅渲染 `ThemeDemo` 演示组件 |
-| `app/components/theme/ThemeDemo.vue` | 主题演示页：Token 分层、四色色阶（内嵌取色器）、颜色体验区 |
-| `app/components/theme/ColorScale.vue` | 单色色阶卡（10 档 + 语义样例，前景色自适应） |
-| `app/components/theme/ColorPicker.vue` | 单色取色器 |
-| `app/components/theme/ThemePlayground.vue` | 静态语义 Token 体验区（文字三级色 + 背景四件套） |
-| `app/components/theme/CopyVarsButton.vue` | 一键复制全部动态颜色的 CSS 变量声明 |
-| `app/components/ThemeToggle.vue` | 浅色 / 跟随系统 / 深色三态切换 |
-| `app/app.config.ts` | 主题配置（键名、颜色默认值）的单一真相源，接入 Nuxt app config |
-| `app/utils/theme.ts` | 颜色校验、恢复脚本生成，以及读取 / 设置 / 重置与持久化 |
-| `app/utils/color.ts` | oklab 色阶计算（自包含，运行时与 SSR 恢复脚本共用） |
-| `app/assets/main.css` | CSS 通道变量定义（静态兜底）与明暗两套语义 Token |
-| `uno.config.ts` | UnoCSS 语义 Token 映射与常用 shortcut |
+```
+nuxt-template/
+├── app/
+│   ├── app.vue                      # 应用入口，包裹 NuxtLayout 与 NuxtPage（keepalive 上限 5）
+│   ├── app.config.ts                # 主题配置（键名、颜色默认值）的单一真相源
+│   ├── assets/
+│   │   └── main.css                 # CSS 通道变量静态兜底 + 明暗两套语义 Token
+│   ├── components/
+│   │   ├── AppHeader.vue            # 吸顶毛玻璃顶栏（品牌信息 + 主题切换器）
+│   │   ├── ThemeToggle.vue          # 浅色 / 跟随系统 / 深色三态切换
+│   │   └── theme/
+│   │       ├── ThemeDemo.vue        # 主题演示页：Token 分层、四色色阶、颜色体验区
+│   │       ├── ColorScale.vue       # 单色色阶卡（10 档 + 语义样例，前景色自适应）
+│   │       ├── ColorPicker.vue      # 单色取色器
+│   │       ├── ThemePlayground.vue  # 静态语义 Token 体验区（文字三级色 + 背景四件套）
+│   │       └── CopyVarsButton.vue   # 一键复制全部动态颜色的 CSS 变量声明
+│   ├── layouts/
+│   │   └── default.vue              # 默认布局（页面底色 + 顶栏 + 内容区）
+│   ├── pages/
+│   │   └── index.vue                # 首页，仅渲染 ThemeDemo
+│   └── utils/
+│       ├── theme.ts                 # 颜色校验、恢复脚本生成、读取 / 设置 / 重置与持久化
+│       └── color.ts                 # oklab 色阶计算（自包含，运行时与 SSR 恢复脚本共用）
+├── nuxt.config.ts                   # Nuxt 配置（模块、CSS、compatibilityDate）
+└── uno.config.ts                    # UnoCSS 语义 Token 映射与常用 shortcut
+```
 
 ## 主题体系
 
