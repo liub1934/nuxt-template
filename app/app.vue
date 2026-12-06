@@ -5,11 +5,11 @@ const { theme } = useAppConfig()
 useHead({
   htmlAttrs: { lang: 'zh-CN' },
   titleTemplate: title => (title
-    ? `${title} · Theme Studio`
-    : 'Theme Studio'),
+    ? `${title} · Nuxt Template`
+    : 'Nuxt Template'),
   meta: [
     { name: 'description', content: '动态主题系统：一套基色驱动整个界面，50–900 色阶实时重算，明暗双主题与本地持久化。' },
-    { property: 'og:title', content: 'Theme Studio' },
+    { property: 'og:title', content: 'Nuxt Template' },
     { property: 'og:description', content: '动态主题系统：一套基色驱动整个界面，50–900 色阶实时重算。' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary' },

@@ -2,11 +2,11 @@
 import type { ThemeColorName } from '~/app.config'
 
 // Record 约束：新增颜色缺展示项会类型报错
-const demoMeta: Record<ThemeColorName, { label: string, icon: string, en: string }> = {
-  primary: { label: '主色', icon: 'lucide:palette', en: 'Primary' },
-  success: { label: '成功', icon: 'lucide:circle-check', en: 'Success' },
-  error: { label: '错误', icon: 'lucide:circle-x', en: 'Error' },
-  warning: { label: '警告', icon: 'lucide:triangle-alert', en: 'Warning' },
+const demoMeta: Record<ThemeColorName, { label: string, icon: string }> = {
+  primary: { label: '主色', icon: 'lucide:palette' },
+  success: { label: '成功', icon: 'lucide:circle-check' },
+  error: { label: '错误', icon: 'lucide:circle-x' },
+  warning: { label: '警告', icon: 'lucide:triangle-alert' },
 }
 
 const demos = (Object.keys(demoMeta) as ThemeColorName[]).map(name => ({

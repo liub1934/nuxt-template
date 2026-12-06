@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 const brand = {
-  name: 'Theme Studio',
+  name: 'Nuxt Template',
   tagline: '动态主题系统',
   version: 'v1.0',
 }
