@@ -7,8 +7,7 @@ const state = ref<State>('idle')
 let timer: ReturnType<typeof setTimeout> | undefined
 
 /**
- * 写剪贴板：优先 Clipboard API；非安全上下文（http 局域网 IP 等）
- * 或权限缺失时回退到临时 textarea + execCommand，保证可用。
+ * 写剪贴板：优先 Clipboard API，非安全上下文回退 textarea + execCommand。
  */
 async function writeClipboard(text: string): Promise<boolean> {
   try {

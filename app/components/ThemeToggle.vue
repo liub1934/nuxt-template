@@ -11,7 +11,7 @@ const options: { label: string, icon: string, value: Theme }[] = [
   { label: '深色', icon: 'lucide:moon', value: 'dark' },
 ]
 
-// SSR 与水合时的首帧都保持未激活，激活态只在水合完成后再启用，避免 hydration 不一致
+// 激活态在水合完成后才启用，避免 hydration 不一致
 const ready = ref(false)
 
 onMounted(() => {

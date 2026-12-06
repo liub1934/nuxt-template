@@ -1,17 +1,12 @@
 /*
  * Token 颜色体系
  *
- * 两类颜色变量：
- *   A. 动态色（primary/success/error/warning 及其色阶）—— "r g b" 通道值，
- *      配合 rgb(var(--x) / <alpha-value>) 支持 /透明度修饰符。基色运行时可改，
- *      整条 50~900 色阶由 JS 经 oklab 算法重算（见 utils/color.ts）；下方静态值
- *      是 SSR 首屏兜底。
- *   B. 静态语义 token（surface/subtle/...）—— 完整 rgb() 值，dark 下
- *      subtle/line 带 alpha，保持原有半透明观感。
- *      page 例外：存 "r g b" 通道值，配合 rgb(var(--x) / <alpha-value>)
- *      支持 bg-page/90 这类透明度修饰（毛玻璃 header 依赖它）。
+ * A. 动态色："r g b" 通道值，配合 rgb(var(--x) / <alpha-value>)
+ *    支持 /透明度修饰；色阶由 JS 重算（utils/color.ts），下方静态值为首屏兜底。
+ * B. 静态语义 token：完整 rgb() 值，明暗两套；page 例外，存通道值
+ *    以支持 bg-page/90（毛玻璃 header）。
  *
- * 不使用 color-mix / oklch：兼容旧版浏览器，改色由 JS 预计算后写回通道变量。
+ * 不用 color-mix / oklch：兼容旧浏览器。
  */
 
 :root {

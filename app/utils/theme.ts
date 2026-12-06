@@ -9,11 +9,9 @@ export function isColor(value: string | null | undefined): value is string {
 }
 
 /**
- * 生成恢复脚本（IIFE 源码字符串），由 app.vue 在 SSR 阶段用 useHead 内联。
- *
- * 与取色器共用同一份真相：配置从参数注入，色阶算法复用 computeColorVars 的
- * 转译源码（函数自包含、无外部依赖），新增颜色自动纳入。水合前即把基色、
- * 全套色阶与 hover 明暗值写回 CSS 变量，避免首屏闪现默认色。
+ * 生成主题恢复脚本（IIFE 字符串），由 app.vue 在 SSR 阶段内联，
+ * 水合前写回已存颜色，避免首屏闪烁。
+ * 与取色器共用同一份配置和算法，保证首屏与交互一致。
  */
 export function createThemeRestoreScript(config: typeof themeConfig): string {
   const key = JSON.stringify(config.storageKey)
@@ -21,7 +19,7 @@ export function createThemeRestoreScript(config: typeof themeConfig): string {
   const entries = Object.entries(config.colors).map(([name, cfg]) =>
     `[${JSON.stringify(name)},${JSON.stringify(cfg.cssVar)},${JSON.stringify(cfg.defaultColor)}]`,
   ).join(',')
-  // computeColorVars 经 Vite/esbuild 转译为纯 JS；其函数体自包含，可安全内联执行
+  // computeColorVars 自包含，转译后可安全地 toString 内联
   const calc = computeColorVars.toString()
   return `(function(){var s={};try{s=JSON.parse(localStorage.getItem(${key})||'{}')||{}}catch(e){}`
     + `var calc=${calc};var e,vs,i,b,h;`
@@ -57,7 +55,7 @@ function writeStoredColors(colors: StoredColors) {
     localStorage.setItem(themeConfig.storageKey, JSON.stringify(colors))
   }
   catch {
-    // 本次会话仍生效，仅跳过持久化
+    // 持久化失败仅跳过写入，本次会话仍生效
   }
 }
 
@@ -93,8 +91,8 @@ export function resetColor(name: ThemeColorName) {
 }
 
 /**
- * 生成当前主题全部动态颜色的 CSS 变量声明（基色 + 50~900 色阶 + hover 明暗值），
- * 供「复制 CSS 变量」一键取走。值均为 "r g b" 通道串，与 main.css 格式一致。
+ * 生成全部动态颜色的 CSS 变量声明，供「复制 CSS 变量」使用。
+ * 值为 "r g b" 通道串，与 main.css 格式一致。
  */
 export function buildThemeVarsCss(): string {
   const lines: string[] = [

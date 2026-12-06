@@ -5,14 +5,14 @@ import type { ThemeColorName } from '~/app.config'
 const props = defineProps<{
   name: ThemeColorName
   label: string
-  // 嵌进色阶卡时隐藏左侧标签（卡标题已有），仅保留 aria-label
+  // 紧凑模式隐藏标签（卡标题已有），仅保留 aria-label
   compact?: boolean
 }>()
 
 const { theme } = useAppConfig()
 const color = ref<string>(theme.colors[props.name].defaultColor)
 
-// 水合前脚本恢复的是 CSS 变量，这里同步回显到取色器与文本
+// 回读恢复脚本写入的颜色，同步取色器显示
 onMounted(() => {
   color.value = getColor(props.name)
 })

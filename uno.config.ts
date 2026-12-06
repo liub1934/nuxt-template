@@ -1,6 +1,6 @@
 import { defineConfig, presetWind3, transformerDirectives, transformerVariantGroup } from 'unocss'
 
-/** 动态色通道映射：rgb(var(--x) / <alpha-value>) 支持 /透明度修饰符 */
+/** 动态色通道映射，支持 /透明度 修饰符 */
 function channelColor(name: string): string {
   return `rgb(var(--color-${name}) / <alpha-value>)`
 }
@@ -38,10 +38,8 @@ export default defineConfig({
   ],
   theme: {
     colors: {
-      // 静态语义 token：明暗两套，见 main.css。
-      // page 存通道值以支持 bg-page/90 透明度修饰（毛玻璃 header）；
-      // 其余为完整 rgb() 值，var() 直连。一个 class 随主题自动切换，
-      // 组件里不再写 dark:bg-xxx
+      // 静态语义 token：明暗两套（见 main.css），一个 class 随主题切换，
+      // 组件无需写 dark: 变体；page 存通道值以支持 bg-page/90（毛玻璃 header）
       'page': 'rgb(var(--color-page) / <alpha-value>)',
       'surface': 'var(--color-surface)',
       'subtle': 'var(--color-subtle)',
@@ -51,7 +49,7 @@ export default defineConfig({
       'ink-muted': 'var(--color-ink-muted)',
       'ink-faint': 'var(--color-ink-faint)',
 
-      // 前景色：实色背景上的文字色，明暗随对比度自动翻转（见 main.css / color.ts）
+      // 前景色：实色背景上的文字色，按对比度明暗翻转（见 color.ts）
       'on-primary': 'var(--color-on-primary)',
       'on-success': 'var(--color-on-success)',
       'on-error': 'var(--color-on-error)',

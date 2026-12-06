@@ -1,21 +1,10 @@
 /**
- * 主题配置：项目内所有动态颜色的唯一真相源。
+ * 主题配置：所有动态颜色的唯一真相源。
  *
- * 两类消费者：
- * - 有 Nuxt 上下文处（app.vue / 组件），用 useAppConfig().theme 获取；
- * - app/utils/theme.ts 的纯工具函数（在事件回调中执行，无 Nuxt 上下文），
- *   直接 import 本文件的 themeConfig。
- *
- * 恢复脚本在 app.vue 中用 useHead 于 SSR 阶段注入，构建期的 nuxt.config.ts
- * 不再需要读取配置，因此无需额外的 shared 目录。
- *
- * 每项字段：
- * - cssVar       : 对应的 CSS 变量名，改它即可驱动整套色阶重算
- * - defaultColor : 默认值（hex），也是无存储值时的回退色
- *
- * 注意：色阶派生由 JS 完成（app/utils/color.ts），通道变量的静态兜底与明暗
- * 语义 token 在 CSS 层（app/assets/main.css），校验正则与恢复脚本生成在
- * app/utils/theme.ts，均不放这里。
+ * 有 Nuxt 上下文处用 useAppConfig().theme；theme.ts 的纯工具函数
+ *（无 Nuxt 上下文）直接 import。
+ * cssVar 为基色变量名，defaultColor 为默认值与回退色。
+ * 色阶派生、静态兜底、校验逻辑分别在 color.ts / main.css / theme.ts，不放这里。
  */
 export const themeConfig = {
   storageKey: 'app-theme-color',

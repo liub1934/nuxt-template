@@ -15,7 +15,7 @@ const enLabels: Record<ThemeColorName, string> = {
   warning: 'Warning',
 }
 
-// UnoCSS 靠源码扫描提取，色阶 class 必须写成全量静态字面量
+// UnoCSS 靠源码扫描提取，色阶 class 必须写成静态字面量
 const steps = [
   '50',
   '100',
@@ -29,7 +29,7 @@ const steps = [
   '900',
 ] as const
 
-// Record 约束：配置新增颜色时，这里缺映射会直接类型报错
+// Record 约束：新增颜色缺映射会类型报错
 const scales: Record<ThemeColorName, readonly string[]> = {
   primary: [
     'bg-primary-50',

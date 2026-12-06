@@ -1,17 +1,15 @@
 /**
- * oklab 色阶计算（纯函数，无外部依赖）
+ * oklab 色阶计算（纯函数，无外部依赖）。
  *
- * 替代 CSS 原生混色函数：在 JS 侧按相同算法把基色与白/黑
- * 在 oklab 空间线性插值，输出 "r g b" 通道串，配合
- * rgb(var(--x) / <alpha-value>) 使用。
- *
- * computeColorVars 刻意写成自包含函数：运行时直接调用，SSR 恢复脚本则
- * 把它 toString 后内联，两处共用同一份算法，保证首屏与交互结果一致。
+ * 在 JS 侧把基色与白/黑做 oklab 混色，输出 "r g b" 通道串，
+ * 避免 color-mix / oklch，兼容旧浏览器。
+ * computeColorVars 刻意自包含：会被 toString 内联进 SSR 恢复脚本，
+ * 两处共用同一份算法。
  */
 
 /** 计算某基色的全部 CSS 变量赋值；刻意自包含，供 toString 内联进恢复脚本 */
 export function computeColorVars(name: string, baseVar: string, hex: string): Array<[string, string]> {
-  // 辅助函数内聚于此：函数体会被 toString 原样内联，外部依赖会丢失
+  // 辅助函数内聚于此：函数体经 toString 内联，外部依赖会丢失
 
   function hexToRgb(value: string): [number, number, number] {
     const m = /^#([\da-f]{6})$/i.exec(value)
@@ -107,14 +105,14 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
     return (hi + 0.05) / (lo + 0.05)
   }
 
-  /** 实色背景上的前景色：白/黑中取对比度更高者，保证明暗两主题都够读 */
+  /** 实色背景上的前景色：取白/黑中对比度更高者，保证明暗主题都可读 */
   function bestFg(bg: string): string {
     return contrastRatio(bg, '#ffffff') >= contrastRatio(bg, '#09090b')
       ? '#ffffff'
       : '#09090b'
   }
 
-  // 与 main.css 完全一致的色阶配比：50~400 混白、500 锚点、600~900 混黑
+  // 色阶混色配比，与 main.css 保持一致：50~400 混白、500 锚点、600~900 混黑
   const ratios = [
     0.1,
     0.2,
@@ -146,7 +144,7 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
       hexToChannels(hex),
     ],
   ]
-  // 语义层取值：light 用 600、dark 用 400，记录两者供前景色对比计算
+  // 记录明暗语义层取值（600 / 400 档），供前景色对比计算
   let lightBg = hex
   let darkBg = hex
   ratios.forEach((pct, i) => {
@@ -180,7 +178,7 @@ export function computeColorVars(name: string, baseVar: string, hex: string): Ar
     hexToChannels(bestFg(darkBg)),
   ])
 
-  // hover 明暗各写一份，CSS 按主题引用对应一份
+  // hover 明暗各一份，CSS 按主题引用
   vars.push([
     `--color-${name}-hover-light`,
     hexToChannels(mixOklab('#000000', 0.86)),

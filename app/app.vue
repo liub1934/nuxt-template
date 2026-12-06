@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// 水合前同步恢复所有动态色，避免首屏闪现默认值。
-// 脚本在 SSR 阶段由 useHead 内联；配置经 useAppConfig 取得，与取色器同源。
+// SSR 内联恢复脚本：水合前写回已存颜色，避免首屏闪烁
 const { theme } = useAppConfig()
 
 useHead({
