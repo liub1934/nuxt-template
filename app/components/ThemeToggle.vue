@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { onMounted, ref, watch } from 'vue'
-
 const colorMode = useColorMode()
 
 type Theme = 'light' | 'system' | 'dark'
@@ -11,22 +9,8 @@ const options: { label: string, icon: string, value: Theme }[] = [
   { label: '深色', icon: 'lucide:moon', value: 'dark' },
 ]
 
-// 激活态在水合完成后才启用，避免 hydration 不一致
-const ready = ref(false)
-
-onMounted(() => {
-  if (!colorMode.unknown) {
-    ready.value = true
-    return
-  }
-  watch(() => colorMode.unknown, (unknown) => {
-    if (!unknown)
-      ready.value = true
-  })
-})
-
 function isActive(value: Theme) {
-  return ready.value && colorMode.preference === value
+  return colorMode.preference === value
 }
 </script>
 
