@@ -3,11 +3,11 @@
 // 文字三级色 ink / ink-muted / ink-faint + 背景四件套 page / surface / subtle / hover
 // 明暗主题下整套自动换值，无需 dark: 变体
 
-// 文字三级色示例：同一句话三种层级
+// 文字三级色示例
 const textLevels = [
-  { cls: 'text-ink', label: '主要文字', sample: '订单已发货，预计明日送达' },
-  { cls: 'text-ink-muted', label: '次要文字', sample: '订单已发货，预计明日送达' },
-  { cls: 'text-ink-faint', label: '弱化文字', sample: '订单已发货，预计明日送达' },
+  { cls: 'text-ink', label: '主要文字' },
+  { cls: 'text-ink-muted', label: '次要文字' },
+  { cls: 'text-ink-faint', label: '弱化文字' },
 ]
 
 // 背景四件套：各自的角色说明
@@ -51,7 +51,7 @@ const bgTokens = [
               :class="t.cls"
               class="text-sm"
             >
-              {{ t.label }} · {{ t.sample }}
+              {{ t.label }}
             </span>
             <code class="shrink-0 text-xs text-ink-faint">
               {{ t.cls }}
