@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import type { ThemeColorName } from '~/app.config'
 
 const props = defineProps<{
@@ -10,12 +10,9 @@ const props = defineProps<{
 }>()
 
 const { theme } = useAppConfig()
-const color = ref<string>(theme.colors[props.name].defaultColor)
-
-// 回读恢复脚本写入的颜色，同步取色器显示
-onMounted(() => {
-  color.value = getColor(props.name)
-})
+// SSR 阶段即读偏好 cookie，首帧渲染保存值，避免水合后颜色值"跳变"
+const storedColors = useCookie(theme.storageKey)
+const color = ref(getStoredColor(storedColors.value, props.name, theme.colors[props.name].defaultColor))
 
 function onPick(event: Event) {
   const value = (event.target as HTMLInputElement).value

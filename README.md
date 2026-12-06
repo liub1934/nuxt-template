@@ -53,14 +53,14 @@ nuxt-template/
 
 主题分为三层，数据流向如下：
 
-1. 动态基色共四组：`--primary`（主色）、`--success`（成功）、`--error`（错误）、`--warning`（警告），均可运行时修改并持久化到 `localStorage`（统一键名 `app-theme-color`，值为按颜色名索引的对象如 `{ primary: '#2563eb' }`；键名与四色默认值均在 `app/app.config.ts` 配置）。
+1. 动态基色共四组：`--primary`（主色）、`--success`（成功）、`--error`（错误）、`--warning`（警告），均可运行时修改并持久化到 cookie（统一键名 `app-theme-color`，值为 URL 编码的按颜色名索引对象如 `{ primary: '#2563eb' }`；键名与四色默认值均在 `app/app.config.ts` 配置）。存 cookie 而非 localStorage 是因为服务端渲染时可读，取色器首帧即渲染保存值。
 2. 每组各 11 档色阶（如 `primary-50` 至 `primary-950`，与 Tailwind 色阶档位一致）由对应基色经 JS 在 oklab 空间计算（`app/utils/color.ts`），`*-500` 为锚点。动态色变量存 `"r g b"` 通道值，UnoCSS 侧以 `rgb(var(--x) / <alpha-value>)` 映射，支持 `/50` 这类透明度修饰符；不使用 `color-mix` / `oklch`，兼容旧版浏览器。`main.css` 里的静态值是 SSR 首屏兜底，改色与水合前恢复脚本都会重算整套变量。
 3. `--color-*` 语义 Token 提供明暗两套取值，UnoCSS 的 `theme.colors` 映射到这些变量。组件只使用语义类（如 `bg-surface`、`text-ink-muted`、`border-line`），无需编写 `dark:` 变体。动态色的 hover 有明暗两份通道值（`-hover-light` / `-hover-dark`），语义层按主题引用，因此 JS 写 inline style 后仍能随主题切换。
 4. 动态色另有一组前景色（`on-light` / `on-dark` 通道值）：由基色在明暗语义层上的对比度在白/黑间择优计算，语义层 `--color-on-{name}` 按主题引用，`text-on-primary` 等类保证实色背景上的文字始终可读。
 
-主题偏好由 `@nuxtjs/color-mode` 管理，明暗偏好存 cookie（`storage: 'cookie'`）—— 服务端渲染时即可读到偏好，切换按钮的选中态从 SSR 首帧就正确，刷新不会在水合后才"弹出"选中效果。动态色在 `app/app.vue` 中通过 `useAppConfig()` 取得配置，用 `useHead()` 于 SSR 阶段内联恢复脚本：水合前从本地存储读取并写入对应 CSS 变量，无有效存储值时写入配置默认色，避免刷新时闪现默认色；脚本源码由 `app/utils/theme.ts` 生成，与取色器共用同一套配置、存储键和校验规则。取色器的显示值在 `onMounted` 中回读，与服务端初始渲染保持一致。
+主题偏好由 `@nuxtjs/color-mode` 管理，明暗偏好存 cookie（`storage: 'cookie'`）—— 服务端渲染时即可读到偏好，切换按钮的选中态从 SSR 首帧就正确，刷新不会在水合后才"弹出"选中效果。动态色在 `app/app.vue` 中通过 `useAppConfig()` 取得配置，用 `useHead()` 于 SSR 阶段内联恢复脚本：水合前从 cookie 读取并写入对应 CSS 变量，无有效存储值时写入配置默认色，避免刷新时闪现默认色；脚本源码由 `app/utils/theme.ts` 生成，与取色器共用同一套配置、存储键和校验规则。取色器的显示值在 SSR 阶段经 `useCookie` 直接读取，首帧即保存值，无需水合后回读。
 
-可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 localStorage 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。有 Nuxt 上下文处（组件、`app.vue`）通过 `useAppConfig().theme` 获取配置；`app/utils/theme.ts` 的工具函数在事件回调中执行、无 Nuxt 上下文，因此直接 import 同一文件的 `themeConfig`，并提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`。
+可切换颜色集中在 `app/app.config.ts`：顶层 `storageKey` 是所有颜色共用的 cookie 键，`colors` 字典中每项包含 `cssVar`（对应 CSS 变量）与 `defaultColor`（默认值）。所有颜色的值统一存于该键下、按颜色名索引。有 Nuxt 上下文处（组件、`app.vue`）通过 `useAppConfig().theme` 获取配置；`app/utils/theme.ts` 的工具函数在事件回调中执行、无 Nuxt 上下文，因此直接 import 同一文件的 `themeConfig`，并提供通用的 `getColor(name)` / `setColor(name, color)` / `resetColor(name)`。
 
 新增一种可切换颜色：在 `app/app.config.ts` 的 `colors` 下加一项 → 在 `main.css` 定义对应通道变量与 11 档色阶静态兜底、明暗两套语义 Token、hover 与 on 前景色双份值 → 在 UnoCSS `theme.colors` 用 `colorScales(name)` 生成映射并补 `on-{name}` 映射 → 在 `ThemeDemo.vue` 的 `demoMeta` 补展示项。注意 `main.css` 中 `:root` 的静态通道值是 SSR 首屏兜底，修改配置默认色时也应同步对应值，以免服务端输出与实际不一致。
 
