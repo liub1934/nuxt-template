@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://huacnlee.github.io/autocorrect/schema.json
+# AutoCorrect 中文排版配置（eslint-plugin-autocorrect 读取本文件，支持 YAML / JSON）。
+# 以下各项均保持默认值，行为与不配置时一致；需要调整时改对应数值即可。
+# 官方完整模板（含 fileTypes 语法映射）：
+# https://github.com/huacnlee/autocorrect/blob/main/autocorrect/.autocorrectrc.default
+
+rules:
+  # 数值含义：0 - 关闭，1 - 错误，2 - 警告
+  # 中日韩（CJK）文字与英文之间自动加空格
+  space-word: 1
+  # CJK 与标点之间加空格
+  space-punctuation: 1
+  # 括号 () [] 与 CJK 之间加空格
+  space-bracket: 1
+  # 反引号 `` 与 CJK 之间加空格
+  space-backticks: 1
+  # 连字符 - 两侧加空格
+  space-dash: 1
+  # 美元符号 $ 与 CJK 之间加空格
+  space-dollar: 0
+  # 中文语境下的半角标点转全角
+  fullwidth: 1
+  # 去除全角标点周围的空格
+  no-space-fullwidth: 1
+  # 去除全角引号 “” ‘’ 周围的空格
+  no-space-fullwidth-quote: 1
+  # 全角字母数字转半角
+  halfwidth-word: 1
+  # 英文语境下的全角标点转半角
+  halfwidth-punctuation: 1
+  # 拼写检查（默认关闭）
+  spellcheck: 0
+
+# 是否对 Markdown / AsciiDoc 等文档中的代码块应用上述排版规则
+context:
+  codeblock: 1
+
+# 自定义文本替换规则，键为替换对，值为 0（关闭）等
+textRules:
+  # 默认无自定义规则
+
+# 拼写检查自定义词表
+spellcheck:
+  words:
+    # 不要添加通用英文词（如 apple、python），按需添加项目专有名词
+
+# fileTypes（文件扩展名 → 代码块语法映射）省略时使用内置默认映射，
+# 需要自定义时参考上方官方模板链接
