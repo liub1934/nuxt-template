@@ -41,7 +41,7 @@ function isActive(value: Theme) {
       :title="option.label"
       class="size-8 flex-center shrink-0 rounded-full transition-colors"
       :class="isActive(option.value)
-        ? 'bg-surface text-ink shadow-sm'
+        ? 'bg-primary/20 text-primary'
         : 'text-ink-faint hover:text-ink'"
       @click="colorMode.preference = option.value"
     >
