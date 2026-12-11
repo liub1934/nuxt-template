@@ -103,6 +103,16 @@ function applyColorVars(name: ThemeColorName, hex: string) {
     document.documentElement.style.setProperty(varName, value)
 }
 
+/**
+ * 仅更新 CSS 变量（实时预览），不写 cookie。
+ * 供取色器拖动等高频场景使用，持久化交给 setColor 节流执行。
+ */
+export function previewColor(name: ThemeColorName, hex: string) {
+  if (!isColor(hex))
+    return
+  applyColorVars(name, hex)
+}
+
 export function setColor(name: ThemeColorName, color: string) {
   if (!isColor(color))
     return
