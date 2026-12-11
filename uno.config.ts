@@ -1,4 +1,5 @@
 import { defineConfig, presetWind3, transformerDirectives, transformerVariantGroup } from 'unocss'
+import { COLOR_STEPS } from './app/utils/color-steps'
 
 /** 动态色通道映射，支持 /透明度 修饰符 */
 function channelColor(name: string): string {
@@ -12,20 +13,7 @@ function colorScales(name: string): Record<string, string> {
     // fade 固定 12% alpha，值本身指向语义层通道
     [`${name}-fade`]: `rgb(var(--color-${name}-fade) / 0.12)`,
   }
-  const steps = [
-    50,
-    100,
-    200,
-    300,
-    400,
-    500,
-    600,
-    700,
-    800,
-    900,
-    950,
-  ]
-  for (const step of steps)
+  for (const step of COLOR_STEPS)
     result[`${name}-${step}`] = channelColor(`${name}-${step}`)
   return result
 }

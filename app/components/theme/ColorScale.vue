@@ -15,20 +15,7 @@ const enLabels: Record<ThemeColorName, string> = {
   warning: 'Warning',
 }
 
-// UnoCSS 靠源码扫描提取，色阶 class 必须写成静态字面量
-const steps = [
-  '50',
-  '100',
-  '200',
-  '300',
-  '400',
-  '500',
-  '600',
-  '700',
-  '800',
-  '900',
-  '950',
-] as const
+const steps = COLOR_STEPS.map(String)
 
 // Record 约束：新增颜色缺映射会类型报错
 const scales: Record<ThemeColorName, readonly string[]> = {
