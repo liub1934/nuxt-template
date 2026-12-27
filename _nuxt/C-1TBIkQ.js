@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{H as e,K as o,O as a,T as r,j as i}from"#entry";import{n,t}from"./CDMWTZG8.js";var s={},c={class:`min-h-screen bg-page`},l=t(s,[[`render`,function(t,s){return e(),a(`div`,c,[i(n),r(`main`,null,[o(t.$slots,`default`)])])}]]);export{l as default};
