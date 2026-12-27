@@ -10,7 +10,9 @@ jobs:
 
       - run:
           name: Install pnpm package manager
-          command: corepack enable
+          command: |
+            corepack enable
+            corepack prepare pnpm@12.18.0 --activate
 
       - run:
           name: Get pnpm store directory
