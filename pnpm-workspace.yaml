@@ -2,5 +2,11 @@ minimumReleaseAgeExcludePrune: true
 trustPolicy: no-downgrade
 shellEmulator: true
 
+overrides:
+  katex: 0.18.2
+  minimatch: 11.0.10
+  tar: 8.0.2
+  tinypool: 2.1.2
+
 allowBuilds:
   esbuild: false
