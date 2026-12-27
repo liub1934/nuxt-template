@@ -37,7 +37,8 @@ const tokenChain = [
             一套基色，驱动整个界面
           </h1>
           <p class="text-sm text-ink-muted leading-relaxed md:text-base">
-            改动一个主色，50–950 色阶与所有语义 token 实时重算。明暗双主题、偏好本地持久化，组件里无需再写
+            基于 UnoCSS 的主题体系：token 经 theme.colors 映射为原子类，改动一个主色，50–950
+            色阶与所有语义 token 实时重算。明暗双主题、偏好本地持久化，组件里无需再写
             <code class="rounded bg-primary-fade px-1.5 py-0.5 text-xs text-primary">dark:</code>
             变体。
           </p>
