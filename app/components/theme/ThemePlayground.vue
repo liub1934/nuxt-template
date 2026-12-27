@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-// 静态语义 Token 体验区：类名与 README「颜色类名速查」一一对应
 const textLevels = [
   { cls: 'text-ink', label: '主要文字' },
   { cls: 'text-ink-muted', label: '次要文字' },

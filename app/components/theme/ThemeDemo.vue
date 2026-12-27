@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import type { ThemeColorName } from '~/app.config'
 
-// Record 约束：新增颜色缺展示项会类型报错
 const demoMeta: Record<ThemeColorName, { label: string, icon: string }> = {
   primary: { label: '主色', icon: 'lucide:palette' },
   success: { label: '成功', icon: 'lucide:circle-check' },

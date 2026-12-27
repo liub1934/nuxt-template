@@ -2,7 +2,6 @@
 const brand = {
   name: 'Nuxt Template',
   tagline: '动态主题系统',
-  version: 'v1.0',
 }
 </script>
 
@@ -17,9 +16,6 @@ const brand = {
           />
         </span>
         <span class="truncate text-sm font-semibold">{{ brand.name }}</span>
-        <span class="hidden border border-line rounded-full px-1.5 py-0.5 text-[11px] text-ink-muted sm:inline">
-          {{ brand.version }}
-        </span>
       </div>
       <div class="flex shrink-0 items-center gap-3">
         <span class="hidden text-sm text-ink-muted sm:inline">{{ brand.tagline }}</span>

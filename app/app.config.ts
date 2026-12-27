@@ -1,11 +1,4 @@
-/**
- * 主题配置：所有动态颜色的唯一真相源。
- *
- * 有 Nuxt 上下文处用 useAppConfig().theme；theme.ts 的纯工具函数
- *（无 Nuxt 上下文）直接 import。
- * cssVar 为基色变量名，defaultColor 为默认值与回退色。
- * 色阶派生、静态兜底、校验逻辑分别在 color.ts / main.css / theme.ts，不放这里。
- */
+/** 主题配置 */
 export const themeConfig = {
   storageKey: 'app-theme-color',
   colors: {

@@ -9,7 +9,7 @@ export function isColor(value: string | null | undefined): value is string {
 }
 
 /**
- * 生成主题恢复脚本（IIFE 字符串），由 app.vue 在 SSR 阶段内联，
+ * 生成主题恢复脚本
  * 水合前写回已存颜色，避免首屏闪烁。
  * 与取色器共用同一份配置和算法，保证首屏与交互一致。
  */
@@ -18,7 +18,6 @@ export function createThemeRestoreScript(config: typeof themeConfig): string {
   const entries = Object.entries(config.colors).map(([name, cfg]) =>
     `[${JSON.stringify(name)},${JSON.stringify(cfg.cssVar)},${JSON.stringify(cfg.defaultColor)}]`,
   ).join(',')
-  // computeColorVars 自包含，转译后可安全地 toString 内联
   const calc = computeColorVars.toString()
   return `(function(){var s={};try{var c=("; "+document.cookie).split("; ${config.storageKey}=");s=c.length===2?JSON.parse(decodeURIComponent(c.pop().split(";")[0]))||{}:{}}catch(e){}`
     + `var calc=${calc};var e,vs,i,b,h;`
@@ -36,7 +35,6 @@ type StoredColors = Partial<Record<ThemeColorName, string>>
 
 /**
  * 把 cookie 读取结果归一化为颜色映射。
- * useCookie 已自动解码解析，theme.ts 读到的则是原始字符串，两条路径共用此函数。
  */
 export function toStoredColors(value: unknown): StoredColors {
   let parsed: unknown = value

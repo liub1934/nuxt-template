@@ -1,10 +1,5 @@
 /**
  * oklab 色阶计算（纯函数，无外部依赖）。
- *
- * 在 JS 侧把基色与白/黑做 oklab 混色，输出 "r g b" 通道串，
- * 避免 color-mix / oklch，兼容旧浏览器。
- * computeColorVars 刻意自包含：会被 toString 内联进 SSR 恢复脚本，
- * 两处共用同一份算法。
  */
 
 /** 计算某基色的全部 CSS 变量赋值；刻意自包含，供 toString 内联进恢复脚本 */
