@@ -122,5 +122,5 @@ nuxt-template/
 - UnoCSS 通过源码扫描生成样式，动态 class 必须写成全量静态字符串，参见 `ColorScale.vue` 中的 `scales` 映射。
 - 动态色变量是 `"r g b"` 通道值，不能直接用 `var(--x)` 当颜色；须经 UnoCSS 的 `rgb(var(--x) / <alpha-value>)` 映射成 class 使用。hover 有 `-hover-light` / `-hover-dark` 两份，由 `.dark` 下的语义层引用切换。
 - 实色背景上的文字用 `text-on-{name}`，不要写死 `text-white` —— 前景色随基色对比度自动翻转，明暗主题都可读。
-- ESLint 配置见 `eslint.config.mjs`，保存文件时自动修复；Markdown 文件不参与 lint。
+- ESLint 配置见 `eslint.config.mjs`，保存文件时自动修复；Markdown 文件只应用 autocorrect 中文排版规则（antfu 内置的 Markdown lint 与格式化已关闭）。
 - 依赖版本锁定在 `pnpm-lock.yaml`，新增依赖请使用 pnpm。
