@@ -2,6 +2,7 @@
 const brand = {
   name: 'Nuxt Template',
   tagline: '动态主题系统',
+  repo: 'https://github.com/liub1934/nuxt-template',
 }
 </script>
 
@@ -19,6 +20,18 @@ const brand = {
       </div>
       <div class="flex shrink-0 items-center gap-3">
         <span class="hidden text-sm text-ink-muted sm:inline">{{ brand.tagline }}</span>
+        <a
+          :href="brand.repo"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub 仓库"
+          class="flex-center shrink-0 text-ink-muted transition-colors hover:text-ink"
+        >
+          <Icon
+            name="lucide:github"
+            class="size-5"
+          />
+        </a>
         <ThemeToggle />
       </div>
     </div>
