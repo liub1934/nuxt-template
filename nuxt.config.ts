@@ -13,6 +13,9 @@ export default defineNuxtConfig({
     },
   ],
   devtools: { enabled: true },
+  app: {
+    baseURL: '/nuxt-template/',
+  },
   css: [
     '@unocss/reset/tailwind.css',
     '~/assets/main.css',
